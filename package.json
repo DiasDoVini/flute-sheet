@@ -1,0 +1,25 @@
+{
+  "name": "flauta-partitura",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Leitor de partituras MusicXML com dedilhados de flauta transversal",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "build:single": "vite build --mode single --outDir dist-single",
+    "preview": "vite preview --host",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "opensheetmusicdisplay": "^2.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.4",
+    "jsdom": "^29.1.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.2",
+    "vite-plugin-singlefile": "^2.3.3",
+    "vitest": "^5.0.3"
+  }
+}

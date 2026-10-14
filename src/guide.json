@@ -1,0 +1,277 @@
+{
+  "figures": {
+    "maxima": { "name": "máxima", "rest": "pausa de máxima" },
+    "long": { "name": "longa", "rest": "pausa de longa" },
+    "breve": { "name": "breve", "rest": "pausa de breve" },
+    "whole": { "name": "semibreve", "rest": "pausa de semibreve" },
+    "half": { "name": "mínima", "rest": "pausa de mínima" },
+    "quarter": { "name": "semínima", "rest": "pausa de semínima" },
+    "eighth": { "name": "colcheia", "rest": "pausa de colcheia" },
+    "16th": { "name": "semicolcheia", "rest": "pausa de semicolcheia" },
+    "32nd": { "name": "fusa", "rest": "pausa de fusa" },
+    "64th": { "name": "semifusa", "rest": "pausa de semifusa" },
+    "128th": { "name": "quartifusa", "rest": "pausa de quartifusa" }
+  },
+
+  "clefs": {
+    "G2": {
+      "title": "Clave de Sol",
+      "text": "A clave enrola na 2ª linha (contando de baixo): ali fica o Sol4, o Sol logo acima do Dó central. É a clave da flauta.",
+      "more": "As linhas, de baixo para cima, são Mi4, Sol4, Si4, Ré5 e Fá5. Os espaços são Fá4, Lá4, Dó5 e Mi5. O Dó central (C4) fica numa linha suplementar abaixo da pauta, e é a nota mais grave da flauta com pé em Dó."
+    },
+    "G1": {
+      "title": "Clave de Sol na 1ª linha",
+      "text": "Clave de Sol francesa: a 1ª linha é o Sol4. Rara hoje, aparece em música antiga para violino e flauta."
+    },
+    "F4": {
+      "title": "Clave de Fá",
+      "text": "Os dois pontos cercam a 4ª linha: ali fica o Fá3, o Fá abaixo do Dó central. Usada por instrumentos graves (fagote, violoncelo, tuba, mão esquerda do piano).",
+      "more": "A flauta não lê em clave de Fá. Se a pauta escolhida está nessa clave, provavelmente é a parte de outro instrumento: troque a pauta no seletor da barra."
+    },
+    "F3": {
+      "title": "Clave de Fá na 3ª linha",
+      "text": "Clave de Fá de barítono: a 3ª linha é o Fá3. Rara, aparece em música antiga."
+    },
+    "C3": {
+      "title": "Clave de Dó (contralto)",
+      "text": "O centro da clave marca a 3ª linha, a do meio: ali fica o Dó central (C4). É a clave da viola.",
+      "more": "Não é usada pela flauta. Na clave de Dó, a linha que a clave aponta é sempre o Dó central; só muda qual linha é."
+    },
+    "C4": {
+      "title": "Clave de Dó (tenor)",
+      "text": "O centro da clave marca a 4ª linha: ali fica o Dó central (C4). Usada nas notas agudas de fagote, violoncelo e trombone."
+    },
+    "C1": {
+      "title": "Clave de Dó na 1ª linha",
+      "text": "Clave de soprano: a 1ª linha é o Dó central. Aparece em edições antigas de música vocal."
+    },
+    "C2": {
+      "title": "Clave de Dó na 2ª linha",
+      "text": "Clave de meio-soprano: a 2ª linha é o Dó central. Rara."
+    },
+    "C5": {
+      "title": "Clave de Dó na 5ª linha",
+      "text": "Clave de barítono: a 5ª linha é o Dó central. Rara."
+    },
+    "percussion": {
+      "title": "Clave de percussão",
+      "text": "Para instrumentos sem altura definida (bateria, pandeiro). Cada linha ou espaço é um instrumento, não uma nota."
+    },
+    "TAB": {
+      "title": "Tablatura",
+      "text": "Cada linha é uma corda (violão, baixo) e o número é a casa. Não se aplica à flauta."
+    },
+    "other": {
+      "title": "Clave",
+      "text": "A clave diz qual nota fica em cada linha da pauta."
+    },
+    "octaveDown": " O 8 embaixo da clave quer dizer que o som sai uma oitava abaixo do escrito.",
+    "octaveUp": " O 8 em cima da clave quer dizer que o som sai uma oitava acima do escrito."
+  },
+
+  "key": {
+    "title": "Armadura de clave",
+    "more": "A armadura vale para todas as oitavas e para todos os compassos, até aparecer outra. Um acidente escrito na nota (♯, ♭, ♮) passa por cima dela, mas só até o fim daquele compasso. Ordem dos sustenidos: Fá, Dó, Sol, Ré, Lá, Mi, Si. Ordem dos bemóis: Si, Mi, Lá, Ré, Sol, Dó, Fá (a mesma, ao contrário).",
+    "none": "Sem sustenidos nem bemóis: todas as notas são naturais, a não ser que apareça um acidente escrito.",
+    "courtesy": "Aviso no fim da linha: a armadura muda no próximo compasso.",
+    "cancel": "Os bequadros (♮) cancelam a armadura anterior."
+  },
+
+  "time": {
+    "title": "Fórmula de compasso",
+    "more": "O número de cima é quantos tempos (ou figuras) cabem no compasso; o de baixo é a figura que vale um tempo: 2 = mínima, 4 = semínima, 8 = colcheia, 16 = semicolcheia. Nos compassos compostos (6/8, 9/8, 12/8), cada tempo vale uma semínima pontuada, que se divide em três colcheias.",
+    "common": "C é o mesmo que 4/4.",
+    "cut": "C cortado (alla breve) é o mesmo que 2/2: conta-se em 2, com a mínima valendo um tempo."
+  },
+
+  "measureNumber": {
+    "title": "Número do compasso",
+    "text": "Ajuda a se localizar (\"vamos do compasso 17\"). Costuma aparecer no começo de cada linha."
+  },
+
+  "tie": {
+    "title": "Ligadura de valor",
+    "text": "Une duas notas da mesma altura: toque uma vez só e segure pela soma das duas durações. Não dê golpe de língua na segunda.",
+    "more": "Se a primeira nota tem acidente, a ligadura leva esse acidente para a nota seguinte, mesmo que ela fique depois da barra de compasso."
+  },
+
+  "slur": {
+    "title": "Ligadura de expressão",
+    "text": "Une notas diferentes: toque tudo num só sopro, articulando com a língua só a primeira nota.",
+    "more": "Também chamada de ligadura de frase. Quando junta notas da mesma altura, vira ligadura de valor (veja a diferença: aqui as notas são diferentes)."
+  },
+
+  "tempo": {
+    "title": "Andamento (metrônomo)",
+    "more": "Comece mais devagar do que o pedido e vá subindo o metrônomo aos poucos. Tocar certo devagar vale mais do que errado rápido."
+  },
+
+  "rest": {
+    "title": "Pausa",
+    "text": "Silêncio: não sopre e conte o tempo da pausa.",
+    "wholeMeasure": "Pausa de compasso inteiro: fique em silêncio o compasso todo, seja qual for a fórmula de compasso.",
+    "more": "Aproveite as pausas para respirar. Na flauta, respirar fundo e rápido pela boca nas pausas evita ficar sem ar no meio da frase."
+  },
+
+  "dot": "Ponto de aumento: soma metade do valor da figura.",
+  "doubleDot": "Dois pontos: soma metade do valor e mais um quarto.",
+
+  "barlines": {
+    "repeat-start": {
+      "title": "Início de repetição",
+      "text": "Barra dupla com dois pontos virados para a direita: marca de onde se volta quando aparecer o sinal de fim de repetição."
+    },
+    "repeat-end": {
+      "title": "Fim de repetição (ritornelo)",
+      "text": "Barra dupla com dois pontos virados para a esquerda: volte ao início da repetição (ou ao começo da música, se não houver início marcado) e toque de novo.",
+      "more": "Na segunda vez, siga em frente. Se houver casas 1 e 2, na repetição pule a casa 1 e vá direto para a casa 2."
+    },
+    "repeat-both": {
+      "title": "Fim e início de repetição",
+      "text": "Termina uma repetição e já começa outra: repita o trecho anterior e depois o trecho seguinte."
+    },
+    "final": {
+      "title": "Barra final",
+      "text": "Uma barra fina e uma grossa: fim da música (ou do movimento)."
+    },
+    "double": {
+      "title": "Barra dupla",
+      "text": "Duas barras finas: separa partes da música, muitas vezes antes de uma mudança de armadura, de compasso ou de caráter."
+    },
+    "ending": {
+      "title": "Casa de repetição (volta)",
+      "text": "Colchete com número em cima dos compassos: na 1ª vez toque a casa 1; ao repetir, pule para a casa 2."
+    }
+  },
+
+  "articulations": {
+    "staccato": { "title": "Staccato", "symbol": "•", "text": "Ponto em cima ou embaixo da nota: curta e destacada. Na flauta, golpe de língua leve e corte o ar logo depois." },
+    "staccatissimo": { "title": "Staccatissimo", "symbol": "▾", "text": "Cunha: ainda mais curta e seca que o staccato." },
+    "tenuto": { "title": "Tenuto", "symbol": "–", "text": "Tracinho: segure a nota pelo valor inteiro, com um leve apoio." },
+    "accent": { "title": "Acento", "symbol": ">", "text": "Ataque mais forte no começo da nota, depois volte à dinâmica normal." },
+    "strongaccent": { "title": "Marcato", "symbol": "^", "text": "Acento forte, mais marcado que o >." },
+    "softaccent": { "title": "Acento suave", "symbol": "<>", "text": "Apoio leve que cresce e diminui dentro da nota." },
+    "detachedlegato": { "title": "Portato", "symbol": "–•", "text": "Tracinho com ponto: notas levemente separadas, mas sem ficar curtas." },
+    "fermata": { "title": "Fermata", "symbol": "𝄐", "text": "Segure a nota (ou a pausa) mais tempo que o valor escrito, à vontade. Depois retome o andamento." },
+    "breathmark": { "title": "Respiração", "symbol": "’", "text": "Vírgula em cima da pauta: lugar indicado para respirar." },
+    "caesura": { "title": "Cesura", "symbol": "//", "text": "Duas barrinhas inclinadas: pausa breve e silenciosa, cortando o som antes de seguir." },
+    "stress": { "title": "Ênfase", "symbol": "'", "text": "Dê um pouco mais de peso a esta nota." },
+    "unstress": { "title": "Sem ênfase", "symbol": "˘", "text": "Toque esta nota mais leve que as vizinhas." },
+    "other": { "title": "Articulação", "symbol": "", "text": "Sinal que muda a forma de atacar ou sustentar a nota." }
+  },
+
+  "ornaments": {
+    "trill": { "title": "Trinado", "symbol": "tr", "text": "Alterne rápido entre a nota escrita e a nota de cima (da escala), pelo valor da nota.", "more": "Muitos trinados da flauta usam dedilhados especiais (de trinado). Confira numa tabela de trinados ou com a professora." },
+    "mordent": { "title": "Mordente", "symbol": "", "text": "Nota escrita, a nota de baixo e de volta à escrita, bem rápido." },
+    "invertedmordent": { "title": "Mordente superior", "symbol": "", "text": "Nota escrita, a nota de cima e de volta à escrita, bem rápido." },
+    "turn": { "title": "Grupeto", "symbol": "", "text": "Contorna a nota: a de cima, a escrita, a de baixo e a escrita de novo." },
+    "invertedturn": { "title": "Grupeto invertido", "symbol": "", "text": "Contorna a nota começando por baixo: a de baixo, a escrita, a de cima e a escrita." },
+    "other": { "title": "Ornamento", "symbol": "", "text": "Enfeite melódico em volta da nota." }
+  },
+
+  "grace": {
+    "acciaccatura": { "title": "Apojatura breve (acciaccatura)", "text": "Notinha cortada por um traço: toque o mais rápido possível, logo antes da nota principal, que leva o apoio." },
+    "appoggiatura": { "title": "Apojatura", "text": "Notinha sem traço: toma parte do tempo da nota principal e costuma receber o apoio." }
+  },
+
+  "tuplet": {
+    "3": { "title": "Tercina (quiáltera)", "text": "Três notas no tempo de duas da mesma figura." },
+    "5": { "title": "Quintina (quiáltera)", "text": "Cinco notas no tempo de quatro da mesma figura." },
+    "6": { "title": "Sextina (quiáltera)", "text": "Seis notas no tempo de quatro da mesma figura." },
+    "2": { "title": "Duína (quiáltera)", "text": "Duas notas no tempo de três, comum nos compassos compostos." },
+    "other": { "title": "Quiáltera", "text": "Grupo com um número de notas diferente do normal para aquele tempo. O número em cima diz quantas notas há no grupo." }
+  },
+
+  "dynamics": {
+    "pppp": { "title": "pianississíssimo", "text": "O mais suave possível." },
+    "ppp": { "title": "pianississimo", "text": "Suavíssimo." },
+    "pp": { "title": "pianissimo", "text": "Muito suave." },
+    "p": { "title": "piano", "text": "Suave." },
+    "mp": { "title": "mezzo-piano", "text": "Meio suave." },
+    "mf": { "title": "mezzo-forte", "text": "Meio forte." },
+    "f": { "title": "forte", "text": "Forte." },
+    "ff": { "title": "fortissimo", "text": "Muito forte." },
+    "fff": { "title": "fortississimo", "text": "Fortíssimo." },
+    "ffff": { "title": "fortississíssimo", "text": "O mais forte possível." },
+    "sf": { "title": "sforzato", "text": "Acento súbito e forte só nesta nota." },
+    "sfz": { "title": "sforzando", "text": "Acento súbito e forte só nesta nota." },
+    "sffz": { "title": "sforzatissimo", "text": "Acento súbito muito forte." },
+    "sfp": { "title": "sforzando-piano", "text": "Ataque forte e logo suave." },
+    "fp": { "title": "forte-piano", "text": "Ataque forte e logo em seguida suave." },
+    "fz": { "title": "forzando", "text": "Acento forte nesta nota." },
+    "rf": { "title": "rinforzando", "text": "Reforço súbito do som." },
+    "rfz": { "title": "rinforzando", "text": "Reforço súbito do som." },
+    "more": "Dinâmica é a intensidade do som. Na flauta, suave tende a baixar a afinação e forte tende a subir: ajuste a direção do ar e a abertura dos lábios para compensar."
+  },
+
+  "words": [
+    { "match": ["grave"], "title": "Grave", "text": "Andamento muito lento e solene." },
+    { "match": ["largo"], "title": "Largo", "text": "Andamento bem lento e amplo." },
+    { "match": ["larghetto"], "title": "Larghetto", "text": "Um pouco menos lento que o Largo." },
+    { "match": ["lento"], "title": "Lento", "text": "Andamento lento." },
+    { "match": ["adagio"], "title": "Adagio", "text": "Andamento lento, calmo." },
+    { "match": ["andante"], "title": "Andante", "text": "Andamento moderado, \"andando\"." },
+    { "match": ["andantino"], "title": "Andantino", "text": "Um pouco mais movido que o Andante." },
+    { "match": ["moderato"], "title": "Moderato", "text": "Andamento moderado." },
+    { "match": ["allegretto"], "title": "Allegretto", "text": "Moderadamente rápido, mais leve que o Allegro." },
+    { "match": ["allegro"], "title": "Allegro", "text": "Rápido e alegre." },
+    { "match": ["vivace", "vivo"], "title": "Vivace", "text": "Rápido e vivo." },
+    { "match": ["presto"], "title": "Presto", "text": "Muito rápido." },
+    { "match": ["prestissimo"], "title": "Prestissimo", "text": "O mais rápido possível." },
+    { "match": ["rit", "ritard", "ritardando"], "title": "ritardando (rit.)", "text": "Vá diminuindo o andamento aos poucos." },
+    { "match": ["rall", "rallentando"], "title": "rallentando (rall.)", "text": "Vá diminuindo o andamento aos poucos." },
+    { "match": ["ritenuto", "riten"], "title": "ritenuto", "text": "Mais devagar de uma vez (não aos poucos)." },
+    { "match": ["accel", "accelerando"], "title": "accelerando (accel.)", "text": "Vá acelerando aos poucos." },
+    { "match": ["a tempo"], "title": "a tempo", "text": "Volte ao andamento de antes (depois de um rit. ou accel.)." },
+    { "match": ["tempo primo", "tempo i"], "title": "Tempo I", "text": "Volte ao andamento do começo." },
+    { "match": ["rubato"], "title": "rubato", "text": "Andamento flexível: alongue e encurte as notas com liberdade expressiva." },
+    { "match": ["cresc", "crescendo"], "title": "crescendo (cresc.)", "text": "Vá aumentando a intensidade aos poucos." },
+    { "match": ["dim", "diminuendo"], "title": "diminuendo (dim.)", "text": "Vá diminuindo a intensidade aos poucos." },
+    { "match": ["decresc", "decrescendo"], "title": "decrescendo (decresc.)", "text": "Vá diminuindo a intensidade aos poucos." },
+    { "match": ["morendo", "smorzando"], "title": "morendo", "text": "Morrendo: diminua o som e o andamento até sumir." },
+    { "match": ["subito", "sub"], "title": "subito", "text": "De repente (por exemplo, \"p subito\": suave de repente)." },
+    { "match": ["poco a poco"], "title": "poco a poco", "text": "Pouco a pouco, gradualmente." },
+    { "match": ["poco"], "title": "poco", "text": "Um pouco." },
+    { "match": ["molto"], "title": "molto", "text": "Muito." },
+    { "match": ["piu"], "title": "più", "text": "Mais." },
+    { "match": ["meno"], "title": "meno", "text": "Menos." },
+    { "match": ["sempre"], "title": "sempre", "text": "Sempre, o tempo todo." },
+    { "match": ["dolce"], "title": "dolce", "text": "Doce, suave." },
+    { "match": ["cantabile"], "title": "cantabile", "text": "Cantando: frase longa e ligada, como uma voz." },
+    { "match": ["espressivo", "espr"], "title": "espressivo", "text": "Com expressão." },
+    { "match": ["legato"], "title": "legato", "text": "Ligado, sem separar as notas." },
+    { "match": ["leggiero", "leggero"], "title": "leggiero", "text": "Leve." },
+    { "match": ["maestoso"], "title": "maestoso", "text": "Majestoso." },
+    { "match": ["grazioso"], "title": "grazioso", "text": "Gracioso." },
+    { "match": ["tranquillo"], "title": "tranquillo", "text": "Tranquilo." },
+    { "match": ["animato"], "title": "animato", "text": "Animado." },
+    { "match": ["con moto"], "title": "con moto", "text": "Com movimento, um pouco mais movido." },
+    { "match": ["simile", "sim"], "title": "simile", "text": "Continue do mesmo jeito (mesma articulação ou dinâmica)." },
+    { "match": ["fine"], "title": "Fine", "text": "Fim: depois de um D.C. ou D.S. al Fine, a música termina aqui." },
+    { "match": ["d c", "da capo"], "title": "D.C. (da capo)", "text": "Volte ao começo da música." },
+    { "match": ["d s", "dal segno"], "title": "D.S. (dal segno)", "text": "Volte ao sinal 𝄋 (segno)." },
+    { "match": ["al fine"], "title": "al Fine", "text": "…e toque até a palavra Fine." },
+    { "match": ["al coda"], "title": "al Coda", "text": "…e toque até o sinal de coda (ou \"To Coda\"), depois pule para a Coda." },
+    { "match": ["to coda"], "title": "To Coda", "text": "Na volta (depois do D.C. ou D.S.), pule daqui para a Coda." },
+    { "match": ["coda"], "title": "Coda", "text": "Trecho final da música, para onde se pula a partir do sinal de coda." },
+    { "match": ["segno"], "title": "Segno", "text": "Sinal 𝄋: ponto para onde se volta no D.S." },
+    { "match": ["8va", "8va alta", "ottava"], "title": "8va", "text": "Toque uma oitava acima do escrito até o fim da linha tracejada." },
+    { "match": ["8vb", "8va bassa"], "title": "8vb", "text": "Toque uma oitava abaixo do escrito até o fim da linha tracejada." },
+    { "match": ["loco"], "title": "loco", "text": "Volte a tocar na altura escrita (cancela o 8va)." },
+    { "match": ["solo"], "title": "Solo", "text": "Trecho em destaque: toque mais presente." },
+    { "match": ["tutti"], "title": "Tutti", "text": "Todos tocam." },
+    { "match": ["swing"], "title": "Swing", "text": "Colcheias desiguais: a primeira de cada par mais longa que a segunda, como numa tercina." },
+    { "match": ["frullato", "flz", "flatterzunge"], "title": "frullato", "text": "Técnica de flauta: role a língua (ou a garganta) como num \"r\" enquanto sopra." }
+  ],
+
+  "chord": {
+    "title": "Cifra",
+    "text": "Acorde para o acompanhamento (violão, piano). Na flauta você toca a melodia; a cifra ajuda a entender a harmonia por baixo.",
+    "more": "Letra maiúscula = nota fundamental (C Dó, D Ré, E Mi, F Fá, G Sol, A Lá, B Si). \"m\" = menor, \"7\" = sétima, \"maj7\" ou \"7M\" = sétima maior, \"°\" ou \"dim\" = diminuto, \"/\" = baixo diferente (C/E: Dó com Mi no baixo)."
+  },
+
+  "unknownText": {
+    "title": "Indicação escrita",
+    "text": "Texto do compositor ou do editor sobre como tocar este trecho."
+  }
+}

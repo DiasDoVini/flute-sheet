@@ -1,0 +1,184 @@
+{
+  "sections": [
+    {
+      "id": "notas",
+      "title": "Nomes das notas",
+      "intro": "O app mostra as notas no padrão internacional (letra + oitava) e em português.",
+      "items": [
+        { "title": "Letras", "text": "C = Dó, D = Ré, E = Mi, F = Fá, G = Sol, A = Lá, B = Si. A sequência recomeça a cada oitava." },
+        { "title": "Número da oitava", "text": "C4 é o Dó central. O número muda sempre no Dó: depois do B3 vem o C4, depois do B4 vem o C5.", "more": "A flauta vai do C4 (Dó central) até o C7. Lá4 (A4) é o Lá do diapasão, 440 Hz." },
+        { "title": "Sustenido e bemol no nome", "text": "C♯4 = Dó sustenido 4; B♭4 = Si bemol 4. O app também escreve sem símbolo: C#4, Bb4." },
+        { "title": "Enarmonia", "text": "C♯ e D♭ têm a mesma altura e, na flauta, o mesmo dedilhado principal. A grafia muda conforme a tonalidade: o app sempre mostra a nota como está escrita." }
+      ]
+    },
+    {
+      "id": "figuras",
+      "title": "Figuras e pausas",
+      "intro": "Cada figura vale metade da anterior. Os valores abaixo são em 4/4, onde a semínima vale 1 tempo. Toque nas notas e pausas da pauta para ver o nome.",
+      "score": "figures",
+      "items": [
+        { "title": "Semibreve", "text": "4 tempos. Cabeça vazia, sem haste." },
+        { "title": "Mínima", "text": "2 tempos. Cabeça vazia com haste." },
+        { "title": "Semínima", "text": "1 tempo. Cabeça cheia com haste." },
+        { "title": "Colcheia", "text": "½ tempo. Uma bandeirinha (ou uma barra ligando as colcheias)." },
+        { "title": "Semicolcheia", "text": "¼ de tempo. Duas bandeirinhas (ou duas barras)." },
+        { "title": "Fusa e semifusa", "text": "⅛ e 1/16 de tempo: três e quatro bandeirinhas." }
+      ]
+    },
+    {
+      "id": "pausas",
+      "title": "Pausas",
+      "intro": "Cada figura tem uma pausa do mesmo valor. Na pausa, não sopre: conte e aproveite para respirar.",
+      "score": "rests",
+      "items": [
+        { "title": "Pausa de semibreve", "text": "Retângulo pendurado na 4ª linha. Também serve para um compasso inteiro de silêncio, seja qual for a fórmula." },
+        { "title": "Pausa de mínima", "text": "Retângulo apoiado em cima da 3ª linha (\"chapéu\")." },
+        { "title": "Pausa de semínima", "text": "Sinal em zigue-zague." },
+        { "title": "Pausa de colcheia e menores", "text": "Uma bolinha com haste para cada bandeirinha da figura: uma para colcheia, duas para semicolcheia." }
+      ]
+    },
+    {
+      "id": "ponto",
+      "title": "Ponto, ligadura e quiálteras",
+      "score": "dots",
+      "items": [
+        { "title": "Ponto de aumento", "text": "Soma metade do valor: mínima pontuada = 2 + 1 = 3 tempos; semínima pontuada = 1 + ½ = 1 tempo e meio." },
+        { "title": "Ligadura de valor", "ref": "tie" },
+        { "title": "Ligadura de expressão", "ref": "slur" },
+        { "title": "Tercina", "ref": "tuplet.3" },
+        { "title": "Quiálteras em geral", "ref": "tuplet.other" }
+      ]
+    },
+    {
+      "id": "compasso",
+      "title": "Compasso",
+      "intro": "A barra vertical divide a música em compassos. A fórmula no começo diz quantos tempos cabem em cada um.",
+      "items": [
+        { "title": "2/4, 3/4, 4/4", "text": "2, 3 ou 4 tempos de semínima. O primeiro tempo de cada compasso é o mais forte." },
+        { "title": "C e ¢", "text": "C é o mesmo que 4/4. C cortado (¢) é 2/2: dois tempos de mínima." },
+        { "title": "6/8, 9/8, 12/8", "text": "Compassos compostos: 2, 3 ou 4 tempos, cada um com três colcheias (uma semínima pontuada por tempo). 6/8 se conta \"1-2-3 4-5-6\" com apoio no 1 e no 4." },
+        { "title": "Contar em voz alta", "text": "Para colcheias, conte \"1 e 2 e\"; para semicolcheias, \"1 e e e\" ou \"1 i e a\". Contar ajuda nas síncopes e nas pausas." }
+      ]
+    },
+    {
+      "id": "claves",
+      "title": "Claves",
+      "intro": "A clave diz qual nota fica em cada linha. Na pauta abaixo, as três notas são o mesmo Dó central (C4), escrito em três claves diferentes.",
+      "score": "clefs",
+      "items": [
+        { "title": "Clave de Sol", "ref": "clefs.G2" },
+        { "title": "Clave de Fá", "ref": "clefs.F4" },
+        { "title": "Clave de Dó", "ref": "clefs.C3" },
+        { "title": "Percussão", "ref": "clefs.percussion" }
+      ]
+    },
+    {
+      "id": "armaduras",
+      "title": "Armaduras",
+      "intro": "A armadura fica logo depois da clave e vale para a música toda, em todas as oitavas, até mudar.",
+      "keyTable": true,
+      "items": [
+        { "title": "Ordem dos sustenidos", "text": "Fá, Dó, Sol, Ré, Lá, Mi, Si. Uma armadura de 3 sustenidos tem sempre os três primeiros: Fá♯, Dó♯, Sol♯." },
+        { "title": "Ordem dos bemóis", "text": "Si, Mi, Lá, Ré, Sol, Dó, Fá (a dos sustenidos ao contrário)." },
+        { "title": "Achar a tonalidade maior", "text": "Com sustenidos: a nota meio tom acima do último sustenido (Fá♯, Dó♯ → Ré maior). Com bemóis: o penúltimo bemol (Si♭, Mi♭, Lá♭ → Mi♭ maior). Um bemol só: Fá maior." },
+        { "title": "Maior ou menor?", "text": "Cada armadura serve a uma tonalidade maior e à sua relativa menor (uma terça menor abaixo). A primeira e a última nota, e o acorde final, costumam dizer qual é." }
+      ]
+    },
+    {
+      "id": "acidentes",
+      "title": "Acidentes",
+      "intro": "Os selos coloridos do app dizem de onde vem a alteração de cada nota.",
+      "items": [
+        { "title": "♯ Sustenido", "text": "Sobe meio tom." },
+        { "title": "♭ Bemol", "text": "Desce meio tom." },
+        { "title": "♮ Bequadro", "text": "Cancela o sustenido ou bemol (da armadura ou de um acidente anterior): a nota volta a ser natural." },
+        { "title": "𝄪 Dobrado sustenido e 𝄫 dobrado bemol", "text": "Sobem ou descem um tom inteiro (o dobrado sustenido parece um x). Raros na música para iniciantes." },
+        { "title": "Quanto tempo vale", "text": "Até o fim do compasso, só na mesma linha ou espaço (mesma oitava). Na barra de compasso seguinte, volta a valer a armadura.", "more": "Exceção: se a nota alterada estiver ligada (ligadura de valor) a uma nota no compasso seguinte, a alteração continua nela. Às vezes o editor escreve um acidente de precaução, entre parênteses, só para lembrar." }
+      ]
+    },
+    {
+      "id": "sinais",
+      "title": "Articulações e ornamentos",
+      "intro": "Sinais em cima ou embaixo da nota dizem como atacar e sustentar o som. Na flauta, a articulação é feita com a língua (\"tu\" ou \"du\").",
+      "items": [
+        { "ref": "articulations.staccato" },
+        { "ref": "articulations.tenuto" },
+        { "ref": "articulations.accent" },
+        { "ref": "articulations.strongaccent" },
+        { "ref": "articulations.fermata" },
+        { "ref": "articulations.breathmark" },
+        { "ref": "ornaments.trill" },
+        { "ref": "ornaments.mordent" },
+        { "ref": "ornaments.turn" },
+        { "ref": "grace.acciaccatura" },
+        { "ref": "grace.appoggiatura" },
+        { "ref": "words.frullato" }
+      ]
+    },
+    {
+      "id": "dinamica",
+      "title": "Dinâmica",
+      "intro": "Do mais suave ao mais forte: pp, p, mp, mf, f, ff.",
+      "items": [
+        { "title": "pp — pianissimo", "ref": "dynamics.pp" },
+        { "title": "p — piano", "ref": "dynamics.p" },
+        { "title": "mp — mezzo-piano", "ref": "dynamics.mp" },
+        { "title": "mf — mezzo-forte", "ref": "dynamics.mf" },
+        { "title": "f — forte", "ref": "dynamics.f" },
+        { "title": "ff — fortissimo", "ref": "dynamics.ff" },
+        { "title": "sfz — sforzando", "ref": "dynamics.sfz" },
+        { "title": "fp — forte-piano", "ref": "dynamics.fp" },
+        { "title": "Crescendo e diminuendo", "symbol": "< >", "text": "Os \"grampos\" abrindo (<) e fechando (>) pedem para crescer ou diminuir aos poucos. Também aparecem escritos: cresc., dim.", "more": "Na flauta, suave tende a baixar a afinação e forte tende a subir: ajuste a direção do ar e a abertura dos lábios para compensar." }
+      ]
+    },
+    {
+      "id": "andamento",
+      "title": "Andamento",
+      "intro": "O andamento é a velocidade. Pode vir em número (metrônomo: ♩ = 72) ou em palavra italiana.",
+      "items": [
+        { "ref": "words.largo" },
+        { "ref": "words.adagio" },
+        { "ref": "words.andante" },
+        { "ref": "words.moderato" },
+        { "ref": "words.allegretto" },
+        { "ref": "words.allegro" },
+        { "ref": "words.presto" },
+        { "ref": "words.rit" },
+        { "ref": "words.accel" },
+        { "ref": "words.a tempo" },
+        { "ref": "words.rubato" }
+      ]
+    },
+    {
+      "id": "repeticoes",
+      "title": "Repetições e saltos",
+      "intro": "Sinais para não ter que escrever de novo trechos repetidos. O cursor do app anda na ordem escrita, sem fazer as repetições.",
+      "items": [
+        { "ref": "barlines.repeat-start" },
+        { "ref": "barlines.repeat-end" },
+        { "ref": "barlines.ending" },
+        { "ref": "words.d c" },
+        { "ref": "words.d s" },
+        { "ref": "words.fine" },
+        { "ref": "words.coda" },
+        { "ref": "barlines.double" },
+        { "ref": "barlines.final" }
+      ]
+    },
+    {
+      "id": "flauta",
+      "title": "Extensão da flauta",
+      "intro": "Flauta em Dó com pé em Dó: do C4 ao C7, escrito na altura real (sem transposição). Toque nas notas para ver o nome e o dedilhado.",
+      "score": "range",
+      "items": [
+        { "title": "Três registros", "text": "Grave (C4 a B4), médio (C5 a B5) e agudo (C6 a C7). Como fazer cada um, com ilustrações, sons de referência e erros comuns, está na próxima seção." }
+      ]
+    },
+    {
+      "id": "registros",
+      "title": "Registros: como tocar",
+      "custom": "registers",
+      "items": []
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d9480f">
+  <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Flauta">
+  <title>Flauta Partitura</title>
+</head>
+<body>
+  <div id="app">
+    <header class="bar">
+      <h1 id="title">Flauta Partitura</h1>
+      <div class="bar-actions">
+        <select id="staff-select" aria-label="Pauta da flauta" hidden></select>
+        <button id="zoom-out" class="btn icon" aria-label="Diminuir partitura" title="Diminuir partitura">A−</button>
+        <button id="zoom-in" class="btn icon" aria-label="Aumentar partitura" title="Aumentar partitura">A+</button>
+        <button id="btn-help" class="btn icon" aria-label="Referência: figuras, claves, armaduras, sinais" title="Referência">?</button>
+        <button id="btn-library" class="btn primary" aria-haspopup="dialog">Partituras</button>
+      </div>
+    </header>
+
+    <main id="score-scroll">
+      <div id="score-paper"><div id="score"></div><div id="study-layer" aria-hidden="true" hidden></div></div>
+      <div id="empty" class="empty">
+        <p class="empty-title">Abra uma partitura MusicXML</p>
+        <p>No MuseScore: <em>Arquivo → Exportar → MusicXML</em> (.musicxml ou .mxl).</p>
+        <p><button id="btn-library-empty" class="btn primary">Partituras salvas</button> <button id="btn-sample" class="btn">Carregar exemplo</button></p>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </main>
+
+    <section id="panel" aria-label="Nota atual">
+      <div class="p-top">
+        <div id="p-info" class="p-info" aria-live="polite"></div>
+        <div class="p-nav">
+          <button id="btn-prev" class="btn nav" aria-label="Nota anterior">◀</button>
+          <button id="btn-next" class="btn nav" aria-label="Próxima nota">▶</button>
+          <button id="btn-play" class="btn nav play" aria-label="Tocar a partitura" title="Tocar (barra de espaço)" aria-pressed="false">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="p-detail" class="p-detail" aria-live="polite"></div>
+      <div id="playbar" class="playbar" hidden>
+        <button id="btn-stop" class="btn icon" aria-label="Parar e voltar ao começo" title="Parar e voltar ao começo">■</button>
+        <div class="tempo" role="group" aria-label="Andamento">
+          <button id="tempo-down" class="btn icon" aria-label="Mais devagar">−</button>
+          <output id="tempo-label" aria-live="polite"></output>
+          <button id="tempo-up" class="btn icon" aria-label="Mais rápido">+</button>
+        </div>
+        <label class="toggle"><input id="opt-metronome" type="checkbox"> Metrônomo</label>
+        <label class="toggle"><input id="opt-countin" type="checkbox"> Contagem</label>
+      </div>
+      <div id="p-diagram" class="p-diagram"></div>
+    </section>
+
+    <section id="ref" class="ref" role="dialog" aria-labelledby="ref-title" hidden>
+      <header class="ref-head">
+        <h2 id="ref-title">Referência</h2>
+        <button id="ref-close" class="btn icon" aria-label="Fechar referência">✕</button>
+      </header>
+      <div class="ref-scroll" id="ref-body-wrap">
+        <label class="study">
+          <input id="study-toggle" type="checkbox">
+          <span><strong>Modo estudo</strong><br>Sublinha na partitura tudo o que dá para tocar e ver a explicação: clave, armadura, compasso, pausas, ligaduras, dinâmicas, textos.</span>
+        </label>
+        <nav id="ref-nav" class="ref-nav" aria-label="Seções da referência"></nav>
+        <div id="ref-body" class="ref-body"></div>
+      </div>
+    </section>
+
+    <section id="lib" class="ref lib" role="dialog" aria-labelledby="lib-title" hidden>
+      <header class="ref-head">
+        <h2 id="lib-title">Partituras</h2>
+        <button id="lib-close" class="btn icon" aria-label="Fechar lista de partituras">✕</button>
+      </header>
+      <div class="ref-scroll">
+        <label class="btn primary lib-add" for="file">Enviar partitura
+          <input id="file" type="file" accept=".musicxml,.xml,.mxl,application/vnd.recordare.musicxml+xml,application/vnd.recordare.musicxml" hidden>
+        </label>
+        <p class="lib-hint">Ao enviar, a partitura abre e fica salva aqui para os próximos acessos (MusicXML: .mxl, .musicxml ou .xml).</p>
+        <p id="lib-status" class="lib-status" role="status" hidden></p>
+        <ul id="lib-list" class="lib-list"></ul>
+      </div>
+    </section>
+
+    <dialog id="reg-dialog" class="reg-dialog" aria-labelledby="reg-dialog-title"></dialog>
+
+    <aside id="popover" class="popover" role="dialog" aria-label="Detalhes da nota" hidden></aside>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

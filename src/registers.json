@@ -1,0 +1,77 @@
+{
+  "intro": "A flauta tem três registros. No grave e no médio, quase todos os dedilhados são iguais: o que leva a nota para a oitava de cima é o sopro, não os dedos. Por isso, saber fazer cada registro é tão importante quanto o dedilhado.",
+  "disclaimer": "As ilustrações são esquemas, sem escala. Os sons são sintetizados: servem de referência de altura e de ritmo, não de timbre. Confira a técnica com sua professora ou com o seu método.",
+  "levers": [
+    { "title": "Abertura dos lábios", "text": "O tamanho do buraquinho por onde o ar sai. Quanto mais aguda a nota, menor a abertura." },
+    { "title": "Velocidade do ar", "text": "Mais aguda pede ar mais rápido. Rápido não é forte: é o mesmo ar passando por uma abertura menor, com apoio da respiração." },
+    { "title": "Direção do ar", "text": "No grave o ar mira mais para dentro do bocal; no agudo, mais para frente, quase rente à aresta. Muda pouco: alguns milímetros, avançando ou recuando o lábio de baixo ou o queixo." },
+    { "title": "Quanto o lábio cobre o bocal", "text": "O lábio de baixo cobre cerca de um quarto a um terço do orifício. Cobrir mais escurece e abaixa o som; cobrir menos clareia e sobe." }
+  ],
+  "registers": {
+    "grave": {
+      "title": "Registro grave",
+      "range": "Dó4 a Si4 (C4–B4)",
+      "summary": "Lábios relaxados, abertura maior, ar mais lento e quente, mirando um pouco mais para dentro do bocal.",
+      "image": "Pense em embaçar um vidro: “hô”.",
+      "steps": [
+        "Lábios soltos, sem sorrir. A abertura é um pouco maior que nos outros registros.",
+        "Ar lento e quente, como quem embaça um vidro. Garganta aberta.",
+        "Mire o ar um pouco mais para baixo, para dentro do bocal; o lábio de baixo cobre um pouco mais do orifício.",
+        "O apoio vem da respiração (barriga e costelas), não de soprar forte.",
+        "Nas notas mais graves (Dó4, Dó♯4, Ré4), confira se todos os dedos tampam bem os furos: qualquer vazamento faz a nota não sair ou pular de oitava."
+      ],
+      "errors": [
+        { "symptom": "A nota pula para a oitava de cima", "cause": "Ar rápido ou forte demais, abertura pequena ou ar mirando para cima.", "fix": "Solte os lábios, abra um pouco a abertura, sopre mais devagar e mire mais para baixo." },
+        { "symptom": "Som com muito ar (soproso)", "cause": "Abertura grande demais ou fora do centro do orifício: parte do ar passa por fora.", "fix": "Centralize a abertura sobre o orifício e junte o ar num fio. Notas longas, ouvindo o som clarear." },
+        { "symptom": "A nota não sai ou sai fraca", "cause": "Dedo ou chave vazando, ar rápido demais ou bocal pouco coberto.", "fix": "Confira os dedos e o mindinho direito, sopre mais devagar e cubra um pouco mais o orifício." },
+        { "symptom": "Afinação baixa", "cause": "Bocal coberto demais ou ar mirando muito para baixo.", "fix": "Descubra um pouco o orifício ou mire o ar um pouco mais para frente." }
+      ],
+      "sounds": { "long": 67, "scale": [60, 62, 64, 65, 67, 69, 71, 72] }
+    },
+    "medio": {
+      "title": "Registro médio",
+      "range": "Dó5 a Si5 (C5–B5)",
+      "summary": "Quase sempre o mesmo dedilhado do grave. Abertura menor, ar mais rápido e focado, mirando um pouco mais para frente.",
+      "image": "Pense em assobiar ou soprar uma vela de longe: “fiu”.",
+      "steps": [
+        "Use o dedilhado da mesma nota uma oitava abaixo. Exceções: Ré5 e Mi♭5 levantam o indicador esquerdo (o diagrama mostra).",
+        "Diminua a abertura dos lábios: o ar sai mais rápido sem precisar soprar mais forte.",
+        "Leve o ar um pouco mais para frente: avance de leve o lábio de baixo ou o queixo, sem girar a flauta.",
+        "Cantos da boca firmes, centro dos lábios solto. Não belisque.",
+        "Para sentir a mudança, faça o exercício de harmônicos: Dó4 e Dó5 com o mesmo dedilhado, só mudando o ar."
+      ],
+      "errors": [
+        { "symptom": "Cai para a oitava de baixo", "cause": "Ar lento, abertura grande ou ar mirando para baixo.", "fix": "Abertura menor, ar mais rápido e um pouco mais para frente." },
+        { "symptom": "Som fino e apertado", "cause": "Lábios tensos ou beliscando, garganta fechada.", "fix": "Solte o centro dos lábios e a garganta. A velocidade vem do apoio da respiração, não da força dos lábios." },
+        { "symptom": "Afinação alta, principalmente no forte", "cause": "Ar mirando para cima demais ou sopro forte.", "fix": "Mire um pouco mais para baixo e controle o volume pelo apoio." },
+        { "symptom": "Ré5 e Mi♭5 instáveis ou abafados", "cause": "Indicador esquerdo apertado, como no Ré4.", "fix": "Levante o indicador esquerdo nessas duas notas." }
+      ],
+      "sounds": { "long": 81, "scale": [72, 74, 76, 77, 79, 81, 83, 84] }
+    },
+    "agudo": {
+      "title": "Registro agudo",
+      "range": "Dó6 a Dó7 (C6–C7)",
+      "summary": "Abertura bem pequena, ar bem rápido e focado, mirando mais para frente. Os dedilhados são próprios: não repetem os de baixo.",
+      "image": "Pense num fio de ar fino e rápido: “psss”, sem fazer força.",
+      "steps": [
+        "Os dedilhados mudam: não use o da oitava de baixo. Confira cada nota (o app cadastra até Dó♯6 por enquanto).",
+        "Abertura bem pequena e ar bem rápido, com apoio firme da respiração.",
+        "Ar mais para frente: o lábio de baixo cobre menos do orifício que no grave.",
+        "Não aperte os lábios nem suba os ombros. Quanto mais relaxado o resto do corpo, mais fácil o agudo sai.",
+        "Comece com notas longas e suaves (mf). Tocar forte não ajuda o agudo a sair."
+      ],
+      "errors": [
+        { "symptom": "Sai a nota de uma oitava abaixo", "cause": "Ar lento, abertura grande, ar mirando para baixo, ou dedilhado da oitava de baixo.", "fix": "Abertura menor, ar mais rápido e para frente, e confira o dedilhado do agudo." },
+        { "symptom": "Som estridente, gritado", "cause": "Sopro forte demais e lábios tensos.", "fix": "Toque mais suave, solte os lábios e deixe a velocidade do ar fazer o trabalho." },
+        { "symptom": "Afinação muito alta", "cause": "Ar mirando para cima, sopro forte, lábios beliscando.", "fix": "Mire um pouco mais para baixo, relaxe e abaixe o volume." },
+        { "symptom": "Tontura ou cansaço", "cause": "Muito ar soprado sem pausa.", "fix": "Faça pausas e respire normalmente entre as tentativas." }
+      ],
+      "sounds": { "long": 84, "scale": [84, 86, 88, 89, 91, 93, 95, 96] }
+    }
+  },
+  "harmonics": {
+    "title": "Exercício de harmônicos",
+    "text": "Dedilhe o Dó grave (Dó4) e, sem mexer os dedos, toque Dó4, Dó5, Sol5 e Dó6 só mudando o ar. Cada nota mais alta pede abertura menor, ar mais rápido e mais para frente. É o melhor treino para sentir a diferença entre os registros.",
+    "notes": [60, 72, 79, 84]
+  }
+}
