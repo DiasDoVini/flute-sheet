@@ -1,3 +1,4 @@
+import { t } from './i18n';
 import { describeFingering, type Fingering } from './fingerings';
 import type { Register } from './notes';
 
@@ -27,7 +28,7 @@ function key(x: number, y: number, r: number, on: boolean, label: string, cls = 
 /** Flauta sem nenhuma chave apertada. */
 const IDLE: Fingering = { thumb: null, left: [false, false, false], gSharp: false, right: [false, false, false], pinky: null };
 
-export function renderFingeringSVG(fg: Fingering, title = 'Dedilhado na flauta', register?: Register['id']): string {
+export function renderFingeringSVG(fg: Fingering, title = t('fg.titleDefault'), register?: Register['id']): string {
   return svg(fg, register ? `reg-${register}` : '', title, describeFingering(fg));
 }
 
@@ -45,8 +46,8 @@ function svg(fg: Fingering, cls: string, title: string, desc: string): string {
   parts.push(`<rect class="head" x="12" y="${BODY_Y - 9}" width="22" height="18" rx="9"/>`);
 
   // rótulos das mãos
-  parts.push(`<text class="hand" x="88" y="26" text-anchor="middle">mão esquerda</text>`);
-  parts.push(`<text class="hand" x="232" y="26" text-anchor="middle">mão direita</text>`);
+  parts.push(`<text class="hand" x="88" y="26" text-anchor="middle">${t('fg.leftHand')}</text>`);
+  parts.push(`<text class="hand" x="232" y="26" text-anchor="middle">${t('fg.rightHand')}</text>`);
 
   // furos principais
   LEFT_X.forEach((x, i) => parts.push(key(x, BODY_Y, 15, fg.left[i], String(i + 1))));
@@ -55,17 +56,17 @@ function svg(fg: Fingering, cls: string, title: string, desc: string): string {
   // polegar esquerdo (fica atrás da flauta; desenhado embaixo)
   const thumbLabel = fg.thumb === 'Bb' ? 'B♭' : 'B';
   parts.push(key(70, 118, 13, fg.thumb !== null, thumbLabel, 'thumb'));
-  parts.push(`<text class="cap" x="70" y="142" text-anchor="middle">polegar</text>`);
+  parts.push(`<text class="cap" x="70" y="142" text-anchor="middle">${t('fg.thumb')}</text>`);
 
   // mindinho esquerdo: Sol♯
   parts.push(key(160, 104, 11, fg.gSharp, 'G♯', 'small'));
-  parts.push(`<text class="cap" x="160" y="132" text-anchor="middle">mindinho</text>`);
+  parts.push(`<text class="cap" x="160" y="132" text-anchor="middle">${t('fg.pinky')}</text>`);
 
   // mindinho direito: Mi♭, Dó♯ e Dó (pé da flauta)
   parts.push(key(214, 104, 11, fg.pinky === 'Eb', 'E♭', 'small'));
   parts.push(key(248, 104, 11, fg.pinky === 'C#', 'C♯', 'small'));
   parts.push(key(282, 104, 11, fg.pinky === 'C', 'C', 'small'));
-  parts.push(`<text class="cap" x="248" y="132" text-anchor="middle">mindinho direito</text>`);
+  parts.push(`<text class="cap" x="248" y="132" text-anchor="middle">${t('fg.rightPinky')}</text>`);
 
   const a11y = title ? `role="img" aria-label="${title}. ${desc}"` : 'aria-hidden="true"';
   return (

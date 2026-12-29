@@ -1,11 +1,14 @@
 /**
- * Menu de referência (?): textos de reference.json, tabela de armaduras e
+ * Menu de referência (?): textos de reference.en.json / reference.pt-BR.json, tabela de armaduras e
  * pautas de exemplo em MusicXML (desenhadas pelo próprio OSMD, clicáveis).
  */
-import guide from './guide.json';
-import reference from './reference.json';
-import { keyNames, type GuideCard } from './guide';
-import { describeKey } from './notes';
+import referenceEn from './reference.en.json';
+import referencePt from './reference.pt-BR.json';
+import { guideTexts, keyNames, type GuideCard } from './guide';
+import { pick, t } from './i18n';
+import { describeKeyShort } from './notes';
+
+const referenceData = { en: referenceEn, 'pt-BR': referencePt };
 
 export interface RefSection {
   id: string;
@@ -23,10 +26,11 @@ export type MiniScoreId = 'figures' | 'rests' | 'dots' | 'clefs' | 'range';
 type RawItem = { title?: string; symbol?: string; text?: string; more?: string; ref?: string };
 
 /**
- * Busca um texto em guide.json por caminho: "tie", "clefs.G2",
+ * Busca um texto em guide.*.json por caminho: "tie", "clefs.G2",
  * "articulations.staccato". Em "words.<x>", procura o termo cujo `match` tem <x>.
  */
 export function resolveRef(path: string): GuideCard | null {
+  const guide = guideTexts();
   const [head, ...rest] = path.split('.');
   const key = rest.join('.');
   if (head === 'words') {
@@ -42,7 +46,7 @@ export function resolveRef(path: string): GuideCard | null {
 
 function resolveItem(raw: RawItem): GuideCard {
   const base = raw.ref ? resolveRef(raw.ref) : null;
-  if (raw.ref && !base) throw new Error(`reference.json: referência inexistente "${raw.ref}"`);
+  if (raw.ref && !base) throw new Error(`reference: missing reference "${raw.ref}"`);
   return {
     title: raw.title ?? base?.title ?? '',
     symbol: raw.symbol ?? base?.symbol,
@@ -52,7 +56,7 @@ function resolveItem(raw: RawItem): GuideCard {
 }
 
 export function referenceSections(): RefSection[] {
-  return reference.sections.map((s) => ({
+  return pick(referenceData).sections.map((s) => ({
     id: s.id,
     title: s.title,
     intro: 'intro' in s ? s.intro : undefined,
@@ -68,7 +72,7 @@ export function keyTableRows(): { fifths: number; label: string; major: string; 
   const rows = [];
   for (let f = -7; f <= 7; f++) {
     const n = keyNames(f);
-    const label = f === 0 ? 'nenhuma' : describeKey(f).replace(/^armadura de /, '');
+    const label = f === 0 ? t('keytable.none') : describeKeyShort(f);
     rows.push({ fifths: f, label, major: n.major, minor: n.minor });
   }
   return rows;
@@ -99,7 +103,7 @@ function scoreXml(divisions: number, measures: { attrs?: string; notes: N[] }[],
     .join('');
   return (
     '<?xml version="1.0" encoding="UTF-8"?><score-partwise version="3.1">' +
-    '<part-list><score-part id="P1"><part-name>Flauta</part-name></score-part></part-list>' +
+    '<part-list><score-part id="P1"><part-name>Flute</part-name></score-part></part-list>' +
     `<part id="P1">${body}</part></score-partwise>`
   );
 }

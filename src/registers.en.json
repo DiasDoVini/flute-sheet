@@ -1,0 +1,77 @@
+{
+  "intro": "The flute has three registers. In the low and middle registers, almost all fingerings are the same: what takes the note up an octave is the breath, not the fingers. So knowing how to make each register is as important as the fingering.",
+  "disclaimer": "The illustrations are diagrams, not to scale. The sounds are synthesized: they are a reference for pitch and rhythm, not for tone. Check the technique with your teacher or your method book.",
+  "levers": [
+    { "title": "Lip opening", "text": "The size of the little hole the air comes out of. The higher the note, the smaller the opening." },
+    { "title": "Air speed", "text": "Higher notes need faster air. Fast is not loud: it is the same air going through a smaller opening, supported by your breathing." },
+    { "title": "Air direction", "text": "In the low register the air aims more into the mouthpiece; in the high register, more forward, almost level with the edge. It changes very little: a few millimeters, by moving the lower lip or chin forward or back." },
+    { "title": "How much the lip covers the hole", "text": "The lower lip covers about a quarter to a third of the embouchure hole. Covering more darkens and lowers the sound; covering less brightens and raises it." }
+  ],
+  "registers": {
+    "grave": {
+      "title": "Low register",
+      "range": "C4 to B4",
+      "summary": "Relaxed lips, larger opening, slower and warmer air, aiming a little more into the mouthpiece.",
+      "image": "Think of fogging up a window: \"hoh\".",
+      "steps": [
+        "Loose lips, no smiling. The opening is a little larger than in the other registers.",
+        "Slow, warm air, like fogging up a window. Open throat.",
+        "Aim the air a little lower, into the mouthpiece; the lower lip covers a bit more of the hole.",
+        "Support comes from your breathing (belly and ribs), not from blowing hard.",
+        "On the lowest notes (C4, C♯4, D4), check that all fingers seal the holes well: any leak makes the note not sound or jump an octave."
+      ],
+      "errors": [
+        { "symptom": "The note jumps up an octave", "cause": "Air too fast or too strong, opening too small, or air aiming upward.", "fix": "Loosen your lips, open a little wider, blow more slowly and aim lower." },
+        { "symptom": "Airy sound", "cause": "Opening too large or off-center over the hole: part of the air goes outside.", "fix": "Center the opening over the hole and gather the air into a thread. Play long notes, listening for the sound to brighten." },
+        { "symptom": "The note doesn't sound or is weak", "cause": "A finger or key leaking, air too fast, or the hole not covered enough.", "fix": "Check your fingers and your right pinky, blow more slowly and cover the hole a little more." },
+        { "symptom": "Flat pitch", "cause": "Hole covered too much or air aiming too low.", "fix": "Uncover the hole a little or aim the air slightly more forward." }
+      ],
+      "sounds": { "long": 67, "scale": [60, 62, 64, 65, 67, 69, 71, 72] }
+    },
+    "medio": {
+      "title": "Middle register",
+      "range": "C5 to B5",
+      "summary": "Almost always the same fingering as the low register. Smaller opening, faster and more focused air, aiming a little more forward.",
+      "image": "Think of whistling or blowing out a candle from far away: \"fyoo\".",
+      "steps": [
+        "Use the fingering of the same note an octave lower. Exceptions: D5 and E♭5 lift the left index finger (the diagram shows it).",
+        "Make the lip opening smaller: the air comes out faster without blowing harder.",
+        "Aim the air a little more forward: move the lower lip or chin forward slightly, without rolling the flute.",
+        "Firm corners of the mouth, loose center of the lips. Don't pinch.",
+        "To feel the change, do the harmonics exercise: C4 and C5 with the same fingering, changing only the air."
+      ],
+      "errors": [
+        { "symptom": "Drops to the lower octave", "cause": "Slow air, large opening, or air aiming downward.", "fix": "Smaller opening, faster air, and a little more forward." },
+        { "symptom": "Thin, pinched sound", "cause": "Tense or pinching lips, closed throat.", "fix": "Loosen the center of your lips and your throat. Speed comes from breath support, not lip force." },
+        { "symptom": "Sharp pitch, especially when loud", "cause": "Air aiming too far up, or blowing too hard.", "fix": "Aim a little lower and control volume with your support." },
+        { "symptom": "Unstable or muffled D5 and E♭5", "cause": "Left index finger pressed down, as in D4.", "fix": "Lift the left index finger on these two notes." }
+      ],
+      "sounds": { "long": 81, "scale": [72, 74, 76, 77, 79, 81, 83, 84] }
+    },
+    "agudo": {
+      "title": "High register",
+      "range": "C6 to C7",
+      "summary": "Very small opening, very fast and focused air, aiming more forward. The fingerings are their own: they don't repeat the lower ones.",
+      "image": "Think of a thin, fast thread of air: \"psss\", without forcing.",
+      "steps": [
+        "The fingerings change: don't use the one from the octave below. Check each note (the app only has fingerings up to C♯6 for now).",
+        "Very small opening and very fast air, with firm breath support.",
+        "Air more forward: the lower lip covers less of the hole than in the low register.",
+        "Don't squeeze your lips or raise your shoulders. The more relaxed the rest of your body, the easier the high register speaks.",
+        "Start with long, soft notes (mf). Playing loud doesn't help the high notes speak."
+      ],
+      "errors": [
+        { "symptom": "The note an octave below sounds", "cause": "Slow air, large opening, air aiming downward, or using the lower octave's fingering.", "fix": "Smaller opening, faster air aimed forward, and check the high-register fingering." },
+        { "symptom": "Shrill, screaming sound", "cause": "Blowing too hard with tense lips.", "fix": "Play softer, loosen your lips and let the air speed do the work." },
+        { "symptom": "Very sharp pitch", "cause": "Air aiming up, hard blowing, pinching lips.", "fix": "Aim a little lower, relax and lower the volume." },
+        { "symptom": "Dizziness or fatigue", "cause": "Too much air blown without a pause.", "fix": "Take breaks and breathe normally between attempts." }
+      ],
+      "sounds": { "long": 84, "scale": [84, 86, 88, 89, 91, 93, 95, 96] }
+    }
+  },
+  "harmonics": {
+    "title": "Harmonics exercise",
+    "text": "Finger low C (C4) and, without moving your fingers, play C4, C5, G5 and C6 by changing only the air. Each higher note needs a smaller opening, faster air and aiming more forward. It is the best training for feeling the difference between registers.",
+    "notes": [60, 72, 79, 84]
+  }
+}

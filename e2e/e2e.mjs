@@ -21,9 +21,15 @@ async function launch() {
 }
 const browser = await launch();
 
+// A interface é inglesa por padrão; este roteiro confere textos em português, então fixa o idioma
+// (UI_LANG=en roda só as verificações que não dependem de texto: veja o bloco de idioma no fim).
+const UI_LANG = process.env.UI_LANG ?? 'pt-BR';
+const pinLang = (p) => p.evaluateOnNewDocument((l) => { try { localStorage.setItem('flauta.lang', l); } catch { /* sem storage */ } }, UI_LANG);
+
 const failures = [];
 const check = (ok, what) => { if (!ok) failures.push(what); console.log(ok ? 'ok  ' : 'FALHA', what); };
 const page = await browser.newPage();
+await pinLang(page);
 const errors = [];
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
@@ -223,6 +229,7 @@ await page.click('#ref-close');
 
 // desktop em pagina nova (trocar isMobile recarrega a pagina)
 const page2 = await browser.newPage();
+await pinLang(page2);
 page2.on('console', (m) => { if (m.type() === 'error') errors.push('p2 ' + m.text()); });
 page2.on('pageerror', (e) => errors.push('p2 pageerror: ' + e.message));
 await page2.setViewport({ width: 1280, height: 800, deviceScaleFactor: 1 });
@@ -247,6 +254,7 @@ await page2.screenshot({ path: OUT + '/desktop-popover.png' });
 // contexto anônimo: sem service worker de antes, para ver o aviso da primeira instalação
 const ctx3 = await browser.createBrowserContext();
 const page3 = await ctx3.newPage();
+await pinLang(page3);
 page3.on('pageerror', (e) => errors.push('p3 pageerror: ' + e.message));
 await page3.goto('' + (process.env.BASE_URL ?? 'http://localhost:4173') + '/index.html', { waitUntil: 'load' });
 const swReady = await page3.evaluate(async () => {
@@ -264,6 +272,18 @@ const offlineOk = await page3.waitForSelector('#score svg', { timeout: 20000 }).
 check(offlineOk, 'sem internet: app abre e carrega o exemplo');
 await page3.screenshot({ path: OUT + '/offline.png' });
 await page3.setOfflineMode(false);
+
+// ---------------------------------------------------------------- idioma: inglês é o padrão, português é opcional
+const ctx4 = await browser.createBrowserContext();
+const page4 = await ctx4.newPage();
+page4.on('pageerror', (e) => errors.push('p4 pageerror: ' + e.message));
+await page4.goto('' + (process.env.BASE_URL ?? 'http://localhost:4173') + '/index.html', { waitUntil: 'load' });
+const en = await page4.evaluate(() => ({ lang: document.documentElement.lang, button: document.getElementById('btn-library').textContent, select: document.getElementById('empty-lang').value }));
+check(en.lang === 'en' && en.button === 'Scores' && en.select === 'en', `idioma padrão é inglês (${JSON.stringify(en)})`);
+await Promise.all([page4.waitForNavigation({ waitUntil: 'load' }), page4.select('#empty-lang', 'pt-BR')]);
+const pt = await page4.evaluate(() => ({ lang: document.documentElement.lang, button: document.getElementById('btn-library').textContent, saved: localStorage.getItem('flauta.lang') }));
+check(pt.lang === 'pt-BR' && pt.button === 'Partituras' && pt.saved === 'pt-BR', `seletor troca para português e lembra (${JSON.stringify(pt)})`);
+await ctx4.close();
 
 console.log('ERRORS', JSON.stringify(errors));
 check(errors.length === 0, 'sem erros no console');

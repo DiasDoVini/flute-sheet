@@ -1,3 +1,4 @@
+import { t } from './i18n';
 /**
  * Dedilhados da flauta transversal Boehm em Dó, pé em Dó (G♯ fechado).
  * Extensão cadastrada: C4 (MIDI 60) até C♯6 (MIDI 85).
@@ -68,13 +69,13 @@ const oct1: Record<number, FingeringEntry> = {
   64: entry(f('B', '123', '12', 'Eb')),            // E4
   65: entry(f('B', '123', '1', 'Eb')),             // F4
   66: entry(f('B', '123', '3', 'Eb'), [            // F#4
-    { label: 'Fá♯ alternativo (dedo médio direito)', fingering: f('B', '123', '2', 'Eb') },
+    { get label() { return t('fg.alt.fsharp'); }, fingering: f('B', '123', '2', 'Eb') },
   ]),
   67: entry(f('B', '123', '', 'Eb')),              // G4
   68: entry(f('B', '123', '', 'Eb', true)),        // G#4
   69: entry(f('B', '12', '', 'Eb')),               // A4
   70: entry(f('B', '1', '1', 'Eb'), [              // Bb4 ("um e um")
-    { label: 'Si♭ com a alavanca de Si♭ do polegar', fingering: f('Bb', '1', '', 'Eb') },
+    { get label() { return t('fg.alt.bflat'); }, fingering: f('Bb', '1', '', 'Eb') },
   ]),
   71: entry(f('B', '1', '', 'Eb')),                // B4
 };
@@ -109,16 +110,17 @@ export function rangeStatus(midi: number): RangeStatus {
 /** Descrição em texto (acessibilidade e conferência sem olhar o desenho). */
 export function describeFingering(fg: Fingering): string {
   const left: string[] = [];
-  if (fg.thumb === 'B') left.push('polegar na chave de Si');
-  if (fg.thumb === 'Bb') left.push('polegar na alavanca de Si♭');
-  fg.left.forEach((on, i) => on && left.push(`dedo ${i + 1}`));
-  if (fg.gSharp) left.push('mindinho em Sol♯');
+  if (fg.thumb === 'B') left.push(t('fg.desc.thumbB'));
+  if (fg.thumb === 'Bb') left.push(t('fg.desc.thumbBb'));
+  fg.left.forEach((on, i) => on && left.push(t('fg.desc.finger', { n: i + 1 })));
+  if (fg.gSharp) left.push(t('fg.desc.pinkyG#'));
 
   const right: string[] = [];
-  fg.right.forEach((on, i) => on && right.push(`dedo ${i + 1}`));
-  if (fg.pinky === 'Eb') right.push('mindinho em Mi♭');
-  if (fg.pinky === 'C#') right.push('mindinho em Dó♯');
-  if (fg.pinky === 'C') right.push('mindinho em Dó');
+  fg.right.forEach((on, i) => on && right.push(t('fg.desc.finger', { n: i + 1 })));
+  if (fg.pinky === 'Eb') right.push(t('fg.desc.pinkyEb'));
+  if (fg.pinky === 'C#') right.push(t('fg.desc.pinkyC#'));
+  if (fg.pinky === 'C') right.push(t('fg.desc.pinkyC'));
 
-  return `Mão esquerda: ${left.join(', ') || 'nenhum dedo'}. Mão direita: ${right.join(', ') || 'nenhum dedo'}.`;
+  const none = t('fg.desc.none');
+  return `${t('fg.desc.left')}: ${left.join(', ') || none}. ${t('fg.desc.right')}: ${right.join(', ') || none}.`;
 }

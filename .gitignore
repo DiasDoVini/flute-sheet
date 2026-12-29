@@ -4,3 +4,7 @@ dist-single/
 e2e/out/
 *.zip
 .claude/settings.local.json
+
+# Local tooling
+.claude/settings.local.json
+.claude/kanban.json

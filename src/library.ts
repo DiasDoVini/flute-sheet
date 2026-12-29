@@ -1,6 +1,8 @@
 // Biblioteca de partituras guardada no servidor (scripts/serve.mjs, rota /api/scores).
 // Sem o servidor (build aberto direto, modo dev sem a API) as chamadas falham e o app segue só com "Abrir".
 
+import { locale, t } from './i18n';
+
 export interface LibraryItem {
   id: string;
   name: string;
@@ -24,14 +26,14 @@ export function bytesToContent(buf: Uint8Array): string {
 }
 
 async function ok(res: Response): Promise<Response> {
-  if (!res.ok) throw new Error(`biblioteca: ${res.status}`);
+  if (!res.ok) throw new Error(t('lib.errorStatus', { status: res.status }));
   return res;
 }
 
 export async function listScores(): Promise<LibraryItem[]> {
   const res = await ok(await fetch(BASE, { cache: 'no-store' }));
   const data: unknown = await res.json();
-  if (!Array.isArray(data)) throw new Error('biblioteca: resposta inesperada');
+  if (!Array.isArray(data)) throw new Error(t('lib.errorResponse'));
   return data as LibraryItem[];
 }
 
@@ -50,8 +52,8 @@ export async function deleteScore(id: string): Promise<void> {
   await ok(await fetch(`${BASE}/${encodeURIComponent(id)}`, { method: 'DELETE' }));
 }
 
-export function describeItem(item: LibraryItem, locale = 'pt-BR'): string {
+export function describeItem(item: LibraryItem, loc = locale()): string {
   const kb = item.size < 1024 * 1024 ? `${Math.max(1, Math.round(item.size / 1024))} KB` : `${(item.size / 1024 / 1024).toFixed(1)} MB`;
-  const date = new Date(item.modified).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
-  return `${item.ext} · ${kb} · salva em ${date}`;
+  const date = new Date(item.modified).toLocaleDateString(loc, { day: 'numeric', month: 'short', year: 'numeric' });
+  return t('lib.item', { ext: item.ext, size: kb, date });
 }

@@ -6,7 +6,7 @@ import { analyzeScore, analyzeSheet } from '../src/score';
 import { miniScoreXml } from '../src/reference';
 import { noteName } from '../src/notes';
 
-const xml = readFileSync('src/exemplo.musicxml', 'utf-8');
+const xml = readFileSync('src/example.pt-BR.musicxml', 'utf-8');
 
 async function loadSample() {
   const osmd = new OpenSheetMusicDisplay(document.createElement('div'), { autoResize: false });

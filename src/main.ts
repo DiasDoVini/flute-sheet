@@ -1,19 +1,24 @@
 import './style.css';
-import sampleXml from './exemplo.musicxml?raw';
+import sampleEn from './example.en.musicxml?raw';
+import samplePt from './example.pt-BR.musicxml?raw';
+import { getLang, LANGS, setLang, isLang, t, translateDocument } from './i18n';
 import { ScoreView, type CursorState, type Hit, type NoteInfo, type RestInfo } from './score';
 import { renderFingeringSVG, renderIdleFluteSVG } from './diagram';
 import { getFingering, rangeStatus } from './fingerings';
-import { describeOrigin, noteName, noteNamePt, registerOf } from './notes';
+import { describeOrigin, noteName, noteNameSpoken, registerOf } from './notes';
 import { explainElement, explainMarks, figureLine, figureName, type GuideCard, type ScoreElement } from './guide';
 import { keyTableRows, miniScoreXml, referenceSections, type MiniScoreId } from './reference';
 import {
-  harmonics, REGISTER_IDS, registerGuide, registerIllustrationSVG, registerLevers, registerMeters,
+  harmonics as harmonicsData, REGISTER_IDS, registerGuide, registerIllustrationSVG, registerLevers, registerMeters,
   registersDisclaimer, registersIntro, type RegisterId,
 } from './registers';
 import type { Note } from 'opensheetmusicdisplay';
 import { Player } from './audio';
 import { buildTimeline, type Timeline } from './timeline';
 import { bytesToContent, deleteScore, describeItem, fetchScore, listScores, saveScore } from './library';
+
+translateDocument();
+const sampleXml = () => (getLang() === 'pt-BR' ? samplePt : sampleEn);
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -97,18 +102,18 @@ function marksShort(info: { marks: NoteInfo['marks'] }): string {
 
 function infoHtml(info: NoteInfo, chordSize: number, detailed: boolean): string {
   const origin = describeOrigin(info.origin, info.pitch, info.fifths);
-  const chord = chordSize > 1 ? ' · acorde: mostrando a nota mais aguda' : '';
+  const chord = chordSize > 1 ? ` · ${t('note.chord')}` : '';
   const marks = marksShort(info);
   const figure = detailed
     ? `<div class="figure">${escapeHtml(figureLine(info.figure, info.time))}</div>`
     : '';
   const meta = detailed
-    ? `compasso ${info.measure}${chord}`
-    : `${escapeHtml(figureName(info.figure))}${marks ? ' · ' + escapeHtml(marks) : ''} · compasso ${info.measure}${chord}`;
+    ? `${t('note.measure', { n: info.measure })}${chord}`
+    : `${escapeHtml(figureName(info.figure))}${marks ? ' · ' + escapeHtml(marks) : ''} · ${t('note.measure', { n: info.measure })}${chord}`;
   return (
     `<div class="note-name">${escapeHtml(noteName(info.pitch))}</div>` +
-    `<div class="note-pt">${escapeHtml(noteNamePt(info.pitch))}</div>` +
-    `<div class="origin"><span class="badge ${origin.badge}">${origin.badge}</span>${escapeHtml(origin.text)}</div>` +
+    `<div class="note-pt">${escapeHtml(noteNameSpoken(info.pitch))}</div>` +
+    `<div class="origin"><span class="badge ${origin.badge}">${escapeHtml(origin.label)}</span>${escapeHtml(origin.text)}</div>` +
     figure +
     `<div class="meta">${meta}</div>`
   );
@@ -123,7 +128,7 @@ function infoHtml(info: NoteInfo, chordSize: number, detailed: boolean): string 
 function panelHeadHtml(info: NoteInfo): string {
   return (
     `<div class="note-name">${escapeHtml(noteName(info.pitch))}</div>` +
-    `<div class="note-pt">${escapeHtml(noteNamePt(info.pitch))}</div>`
+    `<div class="note-pt">${escapeHtml(noteNameSpoken(info.pitch))}</div>`
   );
 }
 
@@ -131,10 +136,10 @@ function panelHeadHtml(info: NoteInfo): string {
 function panelDetailHtml(info: NoteInfo, chordSize: number): string {
   const origin = describeOrigin(info.origin, info.pitch, info.fifths);
   const marks = marksShort(info);
-  const chord = chordSize > 1 ? ' · acorde: mostrando a nota mais aguda' : '';
+  const chord = chordSize > 1 ? ` · ${t('note.chord')}` : '';
   return (
-    `<div class="origin"><span class="badge ${origin.badge}">${origin.badge}</span>${escapeHtml(origin.text)}</div>` +
-    `<div class="meta">${escapeHtml(figureName(info.figure))}${marks ? ' · ' + escapeHtml(marks) : ''} · compasso ${info.measure}${chord}</div>`
+    `<div class="origin"><span class="badge ${origin.badge}">${escapeHtml(origin.label)}</span>${escapeHtml(origin.text)}</div>` +
+    `<div class="meta">${escapeHtml(figureName(info.figure))}${marks ? ' · ' + escapeHtml(marks) : ''} · ${t('note.measure', { n: info.measure })}${chord}</div>`
   );
 }
 
@@ -145,28 +150,29 @@ function fingeringHtml(info: NoteInfo | null, altIndex: number, scope: 'panel' |
 
   const reg = registerOf(info.midi);
   const head =
-    `<button type="button" class="reg-badge reg-${reg.id}" data-register="${reg.id}" aria-haspopup="dialog" title="Como fazer o ${escapeHtml(reg.label)}">` +
+    `<button type="button" class="reg-badge reg-${reg.id}" data-register="${reg.id}" aria-haspopup="dialog" title="${escapeHtml(t('register.howto', { label: reg.label }))}">` +
     `${escapeHtml(capitalize(reg.label))}<span class="reg-more" aria-hidden="true">?</span></button>` +
     `<span class="reg-tip">${escapeHtml(reg.hint)}</span>`;
   const message = (text: string) => frame(head, renderIdleFluteSVG() + `<div class="no-fingering">${text}</div>`, '');
 
   const status = rangeStatus(info.midi);
   if (status === 'below') {
-    return message(`Abaixo da flauta em Dó com pé em Dó. A nota mais grave é ${escapeHtml(noteName({ step: 'C', alter: 0, octave: 4 }))}.`);
+    return message(escapeHtml(t('fg.below', { low: noteName({ step: 'C', alter: 0, octave: 4 }) })));
   }
   const entry = status === 'ok' ? getFingering(info.midi) : null;
   if (!entry) {
-    return message(`Dedilhado ainda não cadastrado (cadastrado: ${escapeHtml(noteName({ step: 'C', alter: 0, octave: 4 }))} a ${escapeHtml(
-      noteName({ step: 'C', alter: 1, octave: 6 }),
-    )}). Consulte uma tabela de dedilhados.`);
+    return message(escapeHtml(t('fg.unknown', {
+      low: noteName({ step: 'C', alter: 0, octave: 4 }),
+      high: noteName({ step: 'C', alter: 1, octave: 6 }),
+    })));
   }
-  const options = [{ label: 'Principal', fg: entry.main }, ...entry.alts.map((a) => ({ label: a.label, fg: a.fingering }))];
+  const options = [{ label: t('fg.main'), fg: entry.main }, ...entry.alts.map((a) => ({ label: a.label, fg: a.fingering }))];
   const idx = Math.min(altIndex, options.length - 1);
-  const svg = renderFingeringSVG(options[idx].fg, `Dedilhado de ${noteName(info.pitch)}`, reg.id);
+  const svg = renderFingeringSVG(options[idx].fg, t('fg.title', { note: noteName(info.pitch) }), reg.id);
   let alts = '';
   if (options.length > 1) {
     options.forEach((_o, i) => {
-      const text = i === 0 ? 'Principal' : `Alternativo${options.length > 2 ? ' ' + i : ''}`;
+      const text = i === 0 ? t('fg.main') : options.length > 2 ? t('fg.alt.n', { n: i }) : t('fg.alt');
       alts += `<button class="chip" data-alt="${i}" aria-pressed="${i === idx}">${text}</button>`;
     });
     if (idx > 0) alts += `<span class="alt-label" title="${escapeHtml(options[idx].label)}">${escapeHtml(options[idx].label)}</span>`;
@@ -178,7 +184,7 @@ function fingeringHtml(info: NoteInfo | null, altIndex: number, scope: 'panel' |
 function cardHtml(card: GuideCard, main: boolean): string {
   const symbol = card.symbol ? `<span class="g-symbol" aria-hidden="true">${escapeHtml(card.symbol)}</span>` : '';
   const more = card.more
-    ? `<details class="g-more"><summary>Saiba mais</summary><p>${escapeHtml(card.more)}</p></details>`
+    ? `<details class="g-more"><summary>${escapeHtml(t('common.more'))}</summary><p>${escapeHtml(card.more)}</p></details>`
     : '';
   const title = main
     ? `<div class="g-title main">${symbol}${escapeHtml(card.title)}</div>`
@@ -187,7 +193,7 @@ function cardHtml(card: GuideCard, main: boolean): string {
 }
 
 function restLine(rest: RestInfo): string {
-  if (rest.wholeMeasure) return 'Pausa de compasso inteiro.';
+  if (rest.wholeMeasure) return t('rest.wholeMeasure');
   return figureLine(rest.figure, rest.time, true);
 }
 
@@ -207,17 +213,17 @@ function renderPanel(state: CursorState): void {
   } else if (state.kind === 'rest') {
     panelNoteKey = '';
     const marks = state.rest ? marksShort(state.rest) : '';
-    els.pInfo.innerHTML = `<div class="note-name">Pausa</div>`;
+    els.pInfo.innerHTML = `<div class="note-name">${escapeHtml(t('panel.rest'))}</div>`;
     els.pDetail.innerHTML =
-      `<div class="origin">${state.rest ? escapeHtml(restLine(state.rest)) : ''} Não sopre: conte o tempo da pausa.</div>` +
-      `<div class="meta">${marks ? escapeHtml(capitalize(marks)) + ' · ' : ''}compasso ${state.measure}</div>`;
+      `<div class="origin">${state.rest ? escapeHtml(restLine(state.rest)) : ''} ${escapeHtml(t('panel.restHint'))}</div>` +
+      `<div class="meta">${marks ? escapeHtml(capitalize(marks)) + ' · ' : ''}${escapeHtml(t('note.measure', { n: state.measure }))}</div>`;
     els.pDiagram.innerHTML = fingeringHtml(null, 0, 'panel');
   } else {
     panelNoteKey = '';
     els.pInfo.innerHTML = '';
     els.pDetail.innerHTML = view.isLoaded
-      ? `<div class="hint">Toque em ▶ para começar, ou toque numa nota ou em qualquer símbolo da partitura.</div>`
-      : `<div class="hint">Abra uma partitura para ver o nome da nota e o dedilhado.</div>`;
+      ? `<div class="hint">${escapeHtml(t('panel.hintLoaded'))}</div>`
+      : `<div class="hint">${escapeHtml(t('panel.hintEmpty'))}</div>`;
     els.pDiagram.innerHTML = fingeringHtml(null, 0, 'panel');
   }
 }
@@ -265,17 +271,17 @@ function closePopover(): void {
 function renderPopover(): void {
   if (!pop) return;
   const canSeek = pop.source === view;
-  const close = `<button class="btn icon" data-action="close" aria-label="Fechar">✕</button>`;
+  const close = `<button class="btn icon" data-action="close" aria-label="${escapeHtml(t('common.close'))}">✕</button>`;
   if (pop.kind === 'note') {
     const info = pop.info;
     const marks = explainMarks(info.marks);
-    els.popover.setAttribute('aria-label', 'Detalhes da nota');
+    els.popover.setAttribute('aria-label', t('popover.label'));
     els.popover.innerHTML =
       `<div class="pop-head"><div>${infoHtml(info, 1, true)}</div>${close}</div>` +
       `<div class="pop-diagram">${fingeringHtml(info, popAlt, 'pop')}</div>` +
       (marks.length ? `<div class="pop-cards">${marks.map((c) => cardHtml(c, false)).join('')}</div>` : '') +
-      `<div class="pop-actions"><button class="btn" data-action="listen">Ouvir</button>` +
-      (canSeek ? `<button class="btn" data-action="seek">Mover cursor até aqui</button>` : '') +
+      `<div class="pop-actions"><button class="btn" data-action="listen">${escapeHtml(t('common.listen'))}</button>` +
+      (canSeek ? `<button class="btn" data-action="seek">${escapeHtml(t('common.seek'))}</button>` : '') +
       `</div>`;
   } else {
     const [first, ...others] = explainElement(pop.element);
@@ -283,7 +289,7 @@ function renderPopover(): void {
     els.popover.innerHTML =
       `<div class="pop-head"><div>${cardHtml(first, true)}</div>${close}</div>` +
       (others.length ? `<div class="pop-cards">${others.map((c) => cardHtml(c, false)).join('')}</div>` : '') +
-      (canSeek && pop.note ? `<div class="pop-actions"><button class="btn" data-action="seek">Mover cursor até aqui</button></div>` : '');
+      (canSeek && pop.note ? `<div class="pop-actions"><button class="btn" data-action="seek">${escapeHtml(t('common.seek'))}</button></div>` : '');
   }
   els.popover.hidden = false;
   positionPopover();
@@ -429,9 +435,9 @@ function registerBadgeHtml(id: RegisterId, asButton: boolean): string {
 
 function soundButtons(id: RegisterId): string {
   return (
-    `<div class="reg-sounds" role="group" aria-label="Sons de referência">` +
-    `<button type="button" class="btn" data-sound="long" data-reg="${id}">Nota longa</button>` +
-    `<button type="button" class="btn" data-sound="scale" data-reg="${id}">Escala</button>` +
+    `<div class="reg-sounds" role="group" aria-label="${escapeHtml(t('register.sounds'))}">` +
+    `<button type="button" class="btn" data-sound="long" data-reg="${id}">${escapeHtml(t('register.longNote'))}</button>` +
+    `<button type="button" class="btn" data-sound="scale" data-reg="${id}">${escapeHtml(t('register.scale'))}</button>` +
     `</div>`
   );
 }
@@ -449,42 +455,43 @@ function registerGuideHtml(id: RegisterId): string {
   const errors = g.errors
     .map((e) =>
       `<details class="reg-error"><summary>${escapeHtml(e.symptom)}</summary>` +
-      `<p><strong>Causa provável:</strong> ${escapeHtml(e.cause)}</p>` +
-      `<p><strong>Como corrigir:</strong> ${escapeHtml(e.fix)}</p></details>`)
+      `<p><strong>${escapeHtml(t('register.cause'))}</strong> ${escapeHtml(e.cause)}</p>` +
+      `<p><strong>${escapeHtml(t('register.fix'))}</strong> ${escapeHtml(e.fix)}</p></details>`)
     .join('');
   return (
     `<div class="reg-guide">` +
     `<p class="reg-summary">${escapeHtml(g.summary)}</p>` +
-    `<figure class="reg-figure">${registerIllustrationSVG(id, `Esquema do ${g.title.toLowerCase()}: lábios e bocal de lado, com o jato de ar até a aresta`)}` +
+    `<figure class="reg-figure">${registerIllustrationSVG(id, t('register.figure', { title: g.title.toLowerCase() }))}` +
     `<figcaption>${escapeHtml(g.image)}</figcaption></figure>` +
     `<div class="meters">${meters}</div>` +
-    `<h4>Como fazer</h4><ol class="reg-steps">${steps}</ol>` +
-    `<h4>Sons de referência</h4>${soundButtons(id)}` +
-    `<h4>Erros comuns</h4><div class="reg-errors">${errors}</div>` +
+    `<h4>${escapeHtml(t('register.steps'))}</h4><ol class="reg-steps">${steps}</ol>` +
+    `<h4>${escapeHtml(t('register.sounds'))}</h4>${soundButtons(id)}` +
+    `<h4>${escapeHtml(t('register.errors'))}</h4><div class="reg-errors">${errors}</div>` +
     `</div>`
   );
 }
 
 function harmonicsHtml(): string {
+  const harmonics = harmonicsData();
   return (
     `<div class="g-card reg-harmonics"><div class="g-title">${escapeHtml(harmonics.title)}</div>` +
     `<p class="g-text">${escapeHtml(harmonics.text)}</p>` +
-    `<div class="reg-sounds"><button type="button" class="btn" data-sound="harmonics">Ouvir os harmônicos</button></div></div>`
+    `<div class="reg-sounds"><button type="button" class="btn" data-sound="harmonics">${escapeHtml(t('register.playHarmonics'))}</button></div></div>`
   );
 }
 
 function registersSectionHtml(): string {
-  const levers = registerLevers.map((l) => cardHtml({ title: l.title, text: l.text }, false)).join('');
+  const levers = registerLevers().map((l) => cardHtml({ title: l.title, text: l.text }, false)).join('');
   const blocks = REGISTER_IDS.map((id) => {
     const g = registerGuide(id);
     return `<div class="reg-block"><div class="reg-block-head">${registerBadgeHtml(id, false)}<span class="reg-range">${escapeHtml(g.range)}</span></div>${registerGuideHtml(id)}</div>`;
   }).join('');
   return (
-    `<p class="ref-intro">${escapeHtml(registersIntro)}</p>` +
-    `<h4>O que muda no sopro</h4>${levers}` +
+    `<p class="ref-intro">${escapeHtml(registersIntro())}</p>` +
+    `<h4>${escapeHtml(t('register.levers'))}</h4>${levers}` +
     blocks +
     harmonicsHtml() +
-    `<p class="reg-note">${escapeHtml(registersDisclaimer)}</p>`
+    `<p class="reg-note">${escapeHtml(registersDisclaimer())}</p>`
   );
 }
 
@@ -492,12 +499,12 @@ function openRegisterDialog(id: RegisterId): void {
   const g = registerGuide(id);
   els.regDialog.innerHTML =
     `<div class="rd-head">${registerBadgeHtml(id, false)}` +
-    `<h2 id="reg-dialog-title">Como fazer o ${escapeHtml(g.title.toLowerCase())}</h2>` +
-    `<button type="button" class="btn icon" data-action="close-reg" aria-label="Fechar">✕</button></div>` +
+    `<h2 id="reg-dialog-title">${escapeHtml(t('register.dialogTitle', { label: g.title.toLowerCase() }))}</h2>` +
+    `<button type="button" class="btn icon" data-action="close-reg" aria-label="${escapeHtml(t('common.close'))}">✕</button></div>` +
     `<div class="rd-body"><p class="reg-range">${escapeHtml(g.range)}</p>${registerGuideHtml(id)}` +
     (id !== 'agudo' ? harmonicsHtml() : '') +
-    `<p class="reg-note">${escapeHtml(registersDisclaimer)}</p>` +
-    `<div class="rd-foot"><button type="button" class="btn" data-action="all-registers">Ver os três registros</button></div></div>`;
+    `<p class="reg-note">${escapeHtml(registersDisclaimer())}</p>` +
+    `<div class="rd-foot"><button type="button" class="btn" data-action="all-registers">${escapeHtml(t('register.seeAll'))}</button></div></div>`;
   pausePlayback();
   if (!els.regDialog.open) els.regDialog.showModal();
   els.regDialog.querySelector<HTMLElement>('.rd-body')?.scrollTo(0, 0);
@@ -519,7 +526,7 @@ document.addEventListener('click', (e) => {
   const sound = target.closest<HTMLElement>('[data-sound]');
   if (sound) {
     const kind = sound.dataset.sound;
-    if (kind === 'harmonics') player.previewSequence(harmonics.notes, 1.1);
+    if (kind === 'harmonics') player.previewSequence(harmonicsData().notes, 1.1);
     else {
       const g = registerGuide(sound.dataset.reg as RegisterId);
       if (kind === 'long') player.previewSequence([g.sounds.long], 3);
@@ -559,8 +566,8 @@ function buildReference(): void {
       if (s.score) html += `<div class="mini-score" data-score="${s.score}"><div class="mini-inner"></div></div>`;
       if (s.keyTable) {
         html +=
-          `<div class="key-table" role="table" aria-label="Armaduras e tonalidades">` +
-          `<div role="row" class="kt-head"><span role="columnheader">Armadura</span><span role="columnheader">Maior</span><span role="columnheader">Menor</span></div>` +
+          `<div class="key-table" role="table" aria-label="${escapeHtml(t('keytable.label'))}">` +
+          `<div role="row" class="kt-head"><span role="columnheader">${escapeHtml(t('keytable.sig'))}</span><span role="columnheader">${escapeHtml(t('keytable.major'))}</span><span role="columnheader">${escapeHtml(t('keytable.minor'))}</span></div>` +
           keyTableRows()
             .map((r) => `<div role="row"${r.fifths === 0 ? ' class="kt-zero"' : ''}><span role="cell">${escapeHtml(r.label)}</span><span role="cell">${escapeHtml(r.major)}</span><span role="cell">${escapeHtml(r.minor)}</span></div>`)
             .join('') +
@@ -667,7 +674,7 @@ function updateTempoLabel(): void {
 
 function setPlayingUI(playing: boolean): void {
   els.play.setAttribute('aria-pressed', String(playing));
-  els.play.setAttribute('aria-label', playing ? 'Pausar' : 'Tocar a partitura');
+  els.play.setAttribute('aria-label', playing ? t('play.pause') : t('play.start'));
   els.play.classList.toggle('playing', playing);
   if (playing) els.playbar.hidden = false;
   updateTempoLabel();
@@ -776,12 +783,12 @@ async function openContent(content: string, name: string, persist: boolean): Pro
     await view.load(content);
   } catch (err) {
     console.error(err);
-    showError('Não consegui abrir esse arquivo. Exporte do MuseScore como MusicXML (.musicxml ou .mxl) e tente de novo.');
+    showError(t('load.error'));
     // o OSMD pode ter ficado pela metade: volta para a tela inicial em vez de manter uma partitura inconsistente
     els.paper.hidden = true;
     els.empty.hidden = false;
     els.staff.hidden = true;
-    els.title.textContent = 'Flauta Partitura';
+    els.title.textContent = t('app.name');
     drawStudyLayer();
     refreshPanel();
     return false;
@@ -790,7 +797,7 @@ async function openContent(content: string, name: string, persist: boolean): Pro
   els.empty.hidden = true;
   els.paper.hidden = false;
   els.title.textContent = view.title || name;
-  document.title = `${view.title || name} · Flauta Partitura`;
+  document.title = `${view.title || name} · ${t('app.name')}`;
   fillStaffSelect();
   view.setZoom(zoom);
   view.render();
@@ -813,10 +820,10 @@ function setLibStatus(message: string | null): void {
 }
 
 async function refreshLibrary(): Promise<void> {
-  setLibStatus('Carregando…');
+  setLibStatus(t('lib.loading'));
   try {
     const items = await listScores();
-    setLibStatus(items.length ? null : 'Nenhuma partitura salva ainda. Use "Enviar partitura" acima.');
+    setLibStatus(items.length ? null : t('lib.empty'));
     els.libList.replaceChildren(...items.map((item) => {
       const li = document.createElement('li');
       li.className = 'lib-item' + (item.name === currentName ? ' current' : '');
@@ -824,28 +831,28 @@ async function refreshLibrary(): Promise<void> {
       open.className = 'lib-open';
       open.innerHTML = `<strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(describeItem(item))}</small>`;
       open.addEventListener('click', async () => {
-        setLibStatus('Abrindo…');
+        setLibStatus(t('lib.opening'));
         try {
           const content = await fetchScore(item.id);
           if (await openContent(content, item.name, true)) closeLibrary();
           else setLibStatus(null);
         } catch (err) {
           console.error(err);
-          setLibStatus('Não consegui buscar essa partitura no servidor.');
+          setLibStatus(t('lib.fetchFailed'));
         }
       });
       const del = document.createElement('button');
       del.className = 'btn icon lib-del';
-      del.textContent = 'Apagar';
-      del.setAttribute('aria-label', `Apagar ${item.name} da biblioteca`);
+      del.textContent = t('lib.delete');
+      del.setAttribute('aria-label', t('lib.deleteAria', { name: item.name }));
       del.addEventListener('click', async () => {
-        if (!window.confirm(`Apagar "${item.name}" da biblioteca?`)) return;
+        if (!window.confirm(t('lib.deleteConfirm', { name: item.name }))) return;
         try {
           await deleteScore(item.id);
           await refreshLibrary();
         } catch (err) {
           console.error(err);
-          setLibStatus('Não consegui apagar.');
+          setLibStatus(t('lib.deleteFailed'));
         }
       });
       li.append(open, del);
@@ -854,7 +861,7 @@ async function refreshLibrary(): Promise<void> {
   } catch (err) {
     console.error(err);
     els.libList.replaceChildren();
-    setLibStatus('A biblioteca não está disponível agora (servidor fora do ar ou sem rede). "Enviar partitura" ainda abre arquivos do aparelho.');
+    setLibStatus(t('lib.unavailable'));
   }
 }
 
@@ -890,10 +897,10 @@ els.file.addEventListener('change', async () => {
     try {
       const saved = await saveScore(name, bytes);
       currentName = saved.name;
-      toast('Partitura salva na biblioteca.');
+      toast(t('lib.saved'));
     } catch (err) {
       console.error(err);
-      toast('Abri a partitura, mas não consegui salvar na biblioteca.');
+      toast(t('lib.saveFailed'));
     }
   } finally {
     els.file.value = '';
@@ -901,7 +908,7 @@ els.file.addEventListener('change', async () => {
 });
 
 els.sample.addEventListener('click', () => {
-  void openContent(sampleXml, 'Exemplo', false);
+  void openContent(sampleXml(), t('sample.name'), false);
 });
 
 els.staff.addEventListener('change', () => {
@@ -955,6 +962,19 @@ new ResizeObserver(() => {
 window.addEventListener('resize', () => { if (!els.popover.hidden) positionPopover(); });
 
 // ---------------------------------------------------------------------------
+// Idioma (EN padrão; a escolha fica salva e a página recarrega para aplicar)
+// ---------------------------------------------------------------------------
+document.querySelectorAll<HTMLSelectElement>('select.lang-select').forEach((select) => {
+  select.innerHTML = LANGS.map((l) => `<option value="${l.id}">${l.label}</option>`).join('');
+  select.value = getLang();
+  select.addEventListener('change', () => {
+    if (!isLang(select.value)) return;
+    setLang(select.value);
+    window.location.reload();
+  });
+});
+
+// ---------------------------------------------------------------------------
 // Início
 // ---------------------------------------------------------------------------
 els.paper.hidden = true;
@@ -991,8 +1011,8 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator && window.isSecureConte
       if (!firstInstall) return;
       const worker = reg.installing;
       worker?.addEventListener('statechange', () => {
-        if (worker.state === 'activated') toast('Pronto para usar sem internet.');
+        if (worker.state === 'activated') toast(t('offline.ready'));
       });
     })
-    .catch((err) => console.warn('Service worker não registrado:', err));
+    .catch((err) => console.warn(t('offline.failed'), err));
 }

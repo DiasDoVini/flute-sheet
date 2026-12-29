@@ -1,0 +1,184 @@
+{
+  "sections": [
+    {
+      "id": "notas",
+      "title": "Note names",
+      "intro": "The app shows notes in the international system (letter + octave) and spelled out in words.",
+      "items": [
+        { "title": "Letters", "text": "C, D, E, F, G, A, B (in Portuguese-speaking countries: Dó, Ré, Mi, Fá, Sol, Lá, Si). The sequence starts over every octave." },
+        { "title": "Octave number", "text": "C4 is middle C. The number always changes at C: after B3 comes C4, after B4 comes C5.", "more": "The flute goes from C4 (middle C) up to C7. A4 is the tuning A, 440 Hz." },
+        { "title": "Sharp and flat in the name", "text": "C♯4 = C sharp 4; B♭4 = B flat 4. The app also writes them without symbols: C#4, Bb4." },
+        { "title": "Enharmonics", "text": "C♯ and D♭ have the same pitch and, on the flute, the same main fingering. The spelling changes with the key: the app always shows the note as written." }
+      ]
+    },
+    {
+      "id": "figuras",
+      "title": "Note values",
+      "intro": "Each note value is worth half the previous one. The values below are in 4/4, where the quarter note gets 1 beat. Tap the notes and rests on the staff to see their names.",
+      "score": "figures",
+      "items": [
+        { "title": "Whole note", "text": "4 beats. Hollow head, no stem." },
+        { "title": "Half note", "text": "2 beats. Hollow head with a stem." },
+        { "title": "Quarter note", "text": "1 beat. Filled head with a stem." },
+        { "title": "Eighth note", "text": "½ beat. One flag (or a beam joining the eighth notes)." },
+        { "title": "16th note", "text": "¼ beat. Two flags (or two beams)." },
+        { "title": "32nd and 64th notes", "text": "⅛ and 1/16 beat: three and four flags." }
+      ]
+    },
+    {
+      "id": "pausas",
+      "title": "Rests",
+      "intro": "Each note value has a rest of the same length. During a rest, don't blow: count, and use it to breathe.",
+      "score": "rests",
+      "items": [
+        { "title": "Whole rest", "text": "A rectangle hanging from the 4th line. It is also used for a whole measure of silence, whatever the time signature." },
+        { "title": "Half rest", "text": "A rectangle sitting on top of the 3rd line (a \"hat\")." },
+        { "title": "Quarter rest", "text": "A zigzag sign." },
+        { "title": "Eighth rest and smaller", "text": "A small dot with a stem for each flag of the note value: one for an eighth, two for a 16th." }
+      ]
+    },
+    {
+      "id": "ponto",
+      "title": "Dots, ties and tuplets",
+      "score": "dots",
+      "items": [
+        { "title": "Augmentation dot", "text": "Adds half the value: dotted half note = 2 + 1 = 3 beats; dotted quarter note = 1 + ½ = 1½ beats." },
+        { "title": "Tie", "ref": "tie" },
+        { "title": "Slur", "ref": "slur" },
+        { "title": "Triplet", "ref": "tuplet.3" },
+        { "title": "Tuplets in general", "ref": "tuplet.other" }
+      ]
+    },
+    {
+      "id": "compasso",
+      "title": "Time signature",
+      "intro": "The vertical barline divides the music into measures. The time signature at the start says how many beats fit in each one.",
+      "items": [
+        { "title": "2/4, 3/4, 4/4", "text": "2, 3 or 4 quarter-note beats. The first beat of each measure is the strongest." },
+        { "title": "C and ¢", "text": "C is the same as 4/4. Cut C (¢) is 2/2: two half-note beats." },
+        { "title": "6/8, 9/8, 12/8", "text": "Compound meters: 2, 3 or 4 beats, each with three eighth notes (one dotted quarter per beat). 6/8 is counted \"1-2-3 4-5-6\" with emphasis on 1 and 4." },
+        { "title": "Counting out loud", "text": "For eighth notes, count \"1 and 2 and\"; for 16th notes, \"1 e and a\". Counting helps with syncopation and rests." }
+      ]
+    },
+    {
+      "id": "claves",
+      "title": "Clefs",
+      "intro": "The clef says which note sits on each line. On the staff below, the three notes are the same middle C (C4), written in three different clefs.",
+      "score": "clefs",
+      "items": [
+        { "title": "Treble clef", "ref": "clefs.G2" },
+        { "title": "Bass clef", "ref": "clefs.F4" },
+        { "title": "C clef", "ref": "clefs.C3" },
+        { "title": "Percussion", "ref": "clefs.percussion" }
+      ]
+    },
+    {
+      "id": "armaduras",
+      "title": "Key signatures",
+      "intro": "The key signature comes right after the clef and applies to the whole piece, in every octave, until it changes.",
+      "keyTable": true,
+      "items": [
+        { "title": "Order of sharps", "text": "F, C, G, D, A, E, B. A key signature with 3 sharps always has the first three: F♯, C♯, G♯." },
+        { "title": "Order of flats", "text": "B, E, A, D, G, C, F (the order of sharps reversed)." },
+        { "title": "Finding the major key", "text": "With sharps: the note a half step above the last sharp (F♯, C♯ → D major). With flats: the second-to-last flat (B♭, E♭, A♭ → E♭ major). One flat only: F major." },
+        { "title": "Major or minor?", "text": "Each key signature serves a major key and its relative minor (a minor third below). The first and last notes, and the final chord, usually tell you which." }
+      ]
+    },
+    {
+      "id": "acidentes",
+      "title": "Accidentals",
+      "intro": "The app's colored badges say where each note's alteration comes from.",
+      "items": [
+        { "title": "♯ Sharp", "text": "Raises by a half step." },
+        { "title": "♭ Flat", "text": "Lowers by a half step." },
+        { "title": "♮ Natural", "text": "Cancels the sharp or flat (from the key signature or an earlier accidental): the note goes back to natural." },
+        { "title": "𝄪 Double sharp and 𝄫 double flat", "text": "Raise or lower by a whole step (the double sharp looks like an x). Rare in beginner music." },
+        { "title": "How long it lasts", "text": "Until the end of the measure, only on the same line or space (same octave). After the next barline, the key signature applies again.", "more": "Exception: if the altered note is tied to a note in the next measure, the alteration carries on to it. Sometimes the editor writes a cautionary accidental, in parentheses, just as a reminder." }
+      ]
+    },
+    {
+      "id": "sinais",
+      "title": "Articulations and ornaments",
+      "intro": "Signs above or below the note say how to attack and sustain the sound. On the flute, articulation is done with the tongue (\"tu\" or \"du\").",
+      "items": [
+        { "ref": "articulations.staccato" },
+        { "ref": "articulations.tenuto" },
+        { "ref": "articulations.accent" },
+        { "ref": "articulations.strongaccent" },
+        { "ref": "articulations.fermata" },
+        { "ref": "articulations.breathmark" },
+        { "ref": "ornaments.trill" },
+        { "ref": "ornaments.mordent" },
+        { "ref": "ornaments.turn" },
+        { "ref": "grace.acciaccatura" },
+        { "ref": "grace.appoggiatura" },
+        { "ref": "words.frullato" }
+      ]
+    },
+    {
+      "id": "dinamica",
+      "title": "Dynamics",
+      "intro": "From softest to loudest: pp, p, mp, mf, f, ff.",
+      "items": [
+        { "title": "pp — pianissimo", "ref": "dynamics.pp" },
+        { "title": "p — piano", "ref": "dynamics.p" },
+        { "title": "mp — mezzo-piano", "ref": "dynamics.mp" },
+        { "title": "mf — mezzo-forte", "ref": "dynamics.mf" },
+        { "title": "f — forte", "ref": "dynamics.f" },
+        { "title": "ff — fortissimo", "ref": "dynamics.ff" },
+        { "title": "sfz — sforzando", "ref": "dynamics.sfz" },
+        { "title": "fp — forte-piano", "ref": "dynamics.fp" },
+        { "title": "Crescendo and diminuendo", "symbol": "< >", "text": "The \"hairpins\" opening (<) and closing (>) ask you to get louder or softer gradually. They also appear written out: cresc., dim.", "more": "On the flute, soft tends to lower the pitch and loud tends to raise it: adjust the air direction and the lip opening to compensate." }
+      ]
+    },
+    {
+      "id": "andamento",
+      "title": "Tempo",
+      "intro": "Tempo is the speed. It can be given as a number (metronome: ♩ = 72) or as an Italian word.",
+      "items": [
+        { "ref": "words.largo" },
+        { "ref": "words.adagio" },
+        { "ref": "words.andante" },
+        { "ref": "words.moderato" },
+        { "ref": "words.allegretto" },
+        { "ref": "words.allegro" },
+        { "ref": "words.presto" },
+        { "ref": "words.rit" },
+        { "ref": "words.accel" },
+        { "ref": "words.a tempo" },
+        { "ref": "words.rubato" }
+      ]
+    },
+    {
+      "id": "repeticoes",
+      "title": "Repeats and jumps",
+      "intro": "Signs that save writing out repeated passages again. The app's cursor moves in written order, without doing the repeats.",
+      "items": [
+        { "ref": "barlines.repeat-start" },
+        { "ref": "barlines.repeat-end" },
+        { "ref": "barlines.ending" },
+        { "ref": "words.d c" },
+        { "ref": "words.d s" },
+        { "ref": "words.fine" },
+        { "ref": "words.coda" },
+        { "ref": "barlines.double" },
+        { "ref": "barlines.final" }
+      ]
+    },
+    {
+      "id": "flauta",
+      "title": "Flute range",
+      "intro": "Concert flute with C foot joint: C4 to C7, written at sounding pitch (no transposition). Tap the notes to see the name and fingering.",
+      "score": "range",
+      "items": [
+        { "title": "Three registers", "text": "Low (C4 to B4), middle (C5 to B5) and high (C6 to C7). How to play each one, with illustrations, reference sounds and common mistakes, is in the next section." }
+      ]
+    },
+    {
+      "id": "registros",
+      "title": "Registers: how to play",
+      "custom": "registers",
+      "items": []
+    }
+  ]
+}

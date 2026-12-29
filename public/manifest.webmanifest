@@ -1,8 +1,8 @@
 {
-  "name": "Flauta Partitura",
-  "short_name": "Flauta",
-  "description": "Partitura MusicXML com nome da nota e dedilhado de flauta transversal",
-  "lang": "pt-BR",
+  "name": "Flute Sheet",
+  "short_name": "Flute",
+  "description": "MusicXML score reader with note names and concert flute fingerings",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
