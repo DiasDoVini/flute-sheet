@@ -19,6 +19,12 @@ Feito para celular e tablet na estante de partitura (uso principal), e também p
 | 5 | Microfone: detecta a nota tocada e diz se acertou | a fazer |
 | 6 | PDF → MusicXML (Audiveris ou IA) | a fazer |
 
+## Idioma
+
+A interface e todo o conteúdo explicativo existem em **inglês (padrão)** e **português do Brasil**. Use o seletor de idioma na tela inicial ou no topo do painel de Referência (**?**): a escolha fica salva no aparelho (`localStorage`, chave `flauta.lang`) e a página recarrega para aplicar. A partitura de exemplo também segue o idioma. Os nomes de botões citados neste README (Partituras, Enviar partitura, Carregar exemplo…) são os da interface em português.
+
+Para mexer nos textos: strings da interface em `src/locales/en.ts` e `src/locales/pt-BR.ts` (mesmas chaves, marcadores `{nome}`; um teste confere), e o conteúdo longo em `src/guide.*.json`, `src/reference.*.json` e `src/registers.*.json`. O código lê os textos por `t()` / `guideTexts()` de `src/i18n.ts`.
+
 ## Rodando
 
 ```bash
@@ -98,15 +104,18 @@ src/
   diagram.ts      SVG do diagrama
   score.ts        adaptador do OSMD: análise da partitura, cursor, mapa de cliques (notas e símbolos)
   guide.ts        guia de partitura: monta as explicações de cada elemento (código puro, testado)
-  guide.json      textos do guia em português (claves, figuras, sinais, dinâmicas, termos italianos…)
+  guide.en.json / guide.pt-BR.json   textos do guia (claves, figuras, sinais, dinâmicas, termos italianos…)
   reference.ts    menu de referência: seções, tabela de armaduras, pautas de exemplo em MusicXML
-  reference.json  textos da referência (reaproveita os do guia com "ref")
+  reference.en.json / reference.pt-BR.json   textos da referência (reaproveitam os do guia com "ref")
+  registers.ts + registers.en.json / registers.pt-BR.json   guia dos registros e ilustrações
+  i18n.ts         idioma, t(), tradução do HTML estático (inglês é o padrão)
+  locales/        textos da interface: en.ts e pt-BR.ts
   timeline.ts     linha do tempo para tocar (o que soa e quando) e sequenciador (código puro, testado)
   audio.ts        som: voz de flauta, clique do metrônomo, tocador que move o cursor
   sw.template.js  service worker (o build troca a versão e a lista de arquivos)
   main.ts         interface: painel, janelinha, referência, modo estudo, tocar, arquivos, zoom
   style.css       tema, layout responsivo
-  exemplo.musicxml
+  example.en.musicxml / example.pt-BR.musicxml   peça original de teste (título em cada idioma)
 tests/            notes, fingerings, guide, score, timeline (carregam o exemplo e as pautas da referência no OSMD)
 scripts/icons.mjs gera os ícones PNG a partir de public/icon.svg
 e2e/e2e.mjs       teste de navegador (celular e desktop)
@@ -143,7 +152,7 @@ Cada toque na partitura procura o alvo mais próximo: notas primeiro, depois os 
 | Textos | grupos `vf-text` | dinâmicas (pp…ff, sfz, fp), termos (rit., a tempo, dolce, D.S. al Coda…), cifras (Am7, Bb/D), número do compasso |
 | Barras | pauta do VexFlow (sem grupo próprio) | barra final, dupla, início/fim de repetição, casas 1 e 2 |
 
-Os textos ficam em `src/guide.json` e `src/reference.json`. Um termo novo é uma linha em `words` do `guide.json`.
+Os textos ficam em `src/guide.en.json` / `src/guide.pt-BR.json` e `src/reference.*.json`. Um termo novo é uma linha em `words` de cada arquivo do guia (a lista `match` é igual nos dois idiomas).
 
 ## Tocar
 
@@ -191,7 +200,7 @@ A tabela cobre **C4 (Dó central) até C♯6**, nota por nota, montada a partir 
 
 ## Verificação feita
 
-- 61 testes automáticos passando (nomes/MIDI, armaduras, todos os casos de acidente, tabela de dedilhados, diagrama, guia de partitura, referência, linha do tempo e sequenciador do playback, e o exemplo carregado no OSMD com as 24 notas conferidas uma a uma, com figura e sinais).
+- Testes automáticos passando (nomes/MIDI, armaduras, todos os casos de acidente, tabela de dedilhados, diagrama, guia de partitura, referência, linha do tempo e sequenciador do playback, e o exemplo carregado no OSMD com as 24 notas conferidas uma a uma, com figura e sinais).
 - Teste de navegador (Edge headless, celular 390×844 e desktop 1280×800): cursor, toque em nota, clave, fórmula de compasso, dinâmica, "rit.", referência com as 5 pautas de exemplo, nota da pauta de extensão, modo estudo, tocar/pausar/parar, service worker e uso sem rede, sem erros no console.
 - Guia conferido à mão com um arquivo real exportado do MuseScore (4/4, pausas de compasso inteiro, ligaduras, mudança de tom no meio).
 - Playback: tempos conferidos no exemplo (semicolcheia a ♩ = 72 ≈ 0,21 s, colcheia ≈ 0,42 s, a 50% o dobro); com o arquivo real do MuseScore (113 compassos, 533 posições), o cursor acompanhou todas as notas. Sinal medido sem distorção (pico 0,46). O som em si **não foi ouvido** num aparelho de verdade.
