@@ -1,4 +1,4 @@
-// Servidor de produção do Flauta Partitura: serve o dist/ e guarda a biblioteca de partituras.
+// Production server for Flute Sheet: serve o dist/ e guarda a biblioteca de partituras.
 //
 //   node scripts/serve.mjs [pasta-do-dist] [porta]
 //
@@ -84,24 +84,24 @@ async function api(req, res, url) {
   // Bloqueia escrita vinda de outra página aberta no navegador (CSRF): a origem tem que ser a deste servidor.
   if (req.method !== 'GET') {
     const origin = req.headers.origin;
-    if (origin && new URL(origin).host !== req.headers.host) return json(res, 403, { error: 'origem não permitida' });
+    if (origin && new URL(origin).host !== req.headers.host) return json(res, 403, { error: 'origin not allowed' });
   }
   const parts = url.pathname.split('/').filter(Boolean); // ['api', 'scores', id?]
-  if (parts[1] !== 'scores') return json(res, 404, { error: 'não encontrado' });
+  if (parts[1] !== 'scores') return json(res, 404, { error: 'not found' });
   const id = parts[2] ? decodeURIComponent(parts[2]) : null;
 
   if (req.method === 'GET' && !id) return json(res, 200, await listScores());
 
   if (req.method === 'GET' && id) {
     const file = await findFile(id);
-    if (!file) return json(res, 404, { error: 'não encontrado' });
+    if (!file) return json(res, 404, { error: 'not found' });
     res.writeHead(200, { 'Content-Type': 'application/octet-stream', 'Cache-Control': 'no-store' });
     return res.end(await readFile(file));
   }
 
   if (req.method === 'POST' && !id) {
     const name = cleanName(url.searchParams.get('name'));
-    if (!name) return json(res, 400, { error: 'nome inválido' });
+    if (!name) return json(res, 400, { error: 'invalid name' });
     const body = await readBody(req);
     if (body.length === 0) return json(res, 400, { error: 'arquivo vazio' });
     const ext = body[0] === 0x50 && body[1] === 0x4b ? '.mxl' : '.musicxml';
@@ -114,12 +114,12 @@ async function api(req, res, url) {
 
   if (req.method === 'DELETE' && id) {
     const file = await findFile(id);
-    if (!file) return json(res, 404, { error: 'não encontrado' });
+    if (!file) return json(res, 404, { error: 'not found' });
     await rm(file);
     return json(res, 200, { ok: true });
   }
 
-  return json(res, 405, { error: 'método não permitido' });
+  return json(res, 405, { error: 'method not allowed' });
 }
 
 async function staticFile(res, pathname) {

@@ -1,10 +1,17 @@
 /**
- * Guia de partitura: explica em português cada elemento que aparece na
+ * Guia de partitura: explica (em inglês ou português) cada elemento que aparece na
  * partitura (clave, armadura, fórmula de compasso, figuras, pausas, sinais).
- * Código puro (sem DOM, sem OSMD). Os textos ficam em guide.json.
+ * Código puro (sem DOM, sem OSMD). Os textos ficam em guide.en.json e guide.pt-BR.json.
  */
-import guide from './guide.json';
-import { describeKey, keyAlter, stepPt, type Step } from './notes';
+import guideEn from './guide.en.json';
+import guidePt from './guide.pt-BR.json';
+import { getLang, pick, t as tr } from './i18n';
+import { describeKey, keyAlter, stepLabel, type Step } from './notes';
+
+type GuideData = typeof guidePt;
+const guideData: Record<'en' | 'pt-BR', GuideData> = { en: guideEn as unknown as GuideData, 'pt-BR': guidePt };
+/** Textos do guia no idioma atual (JSON por idioma). */
+export const guideTexts = (): GuideData => pick(guideData);
 
 export type FigureType =
   | 'maxima' | 'long' | 'breve' | 'whole' | 'half' | 'quarter'
@@ -57,7 +64,7 @@ export type NoteMark =
   | { kind: 'slur' };
 
 type Entry = { title: string; text: string; more?: string; symbol?: string };
-const pick = <T>(table: Record<string, T>, id: string, fallback = 'other'): T => table[id] ?? table[fallback];
+const lookup = <T>(table: Record<string, T>, id: string, fallback = 'other'): T => table[id] ?? table[fallback];
 
 // ---------------------------------------------------------------------------
 // Figuras e durações
@@ -83,11 +90,11 @@ export function figureWholes(type: FigureType, dots = 0): number {
 
 /** "colcheia", "semínima pontuada", "mínima com dois pontos" */
 export function figureName(f: Pick<Figure, 'type' | 'dots'>, rest = false): string {
-  const names = guide.figures[f.type];
+  const names = guideTexts().figures[f.type];
   const base = rest ? names.rest : names.name;
-  if (f.dots === 1) return `${base} pontuada`;
-  if (f.dots === 2) return `${base} com dois pontos`;
-  if (f.dots > 2) return `${base} com ${f.dots} pontos`;
+  if (f.dots === 1) return tr('figure.dotted1', { base });
+  if (f.dots === 2) return tr('figure.dotted2', { base });
+  if (f.dots > 2) return tr('figure.dottedN', { base, n: f.dots });
   return base;
 }
 
@@ -103,12 +110,19 @@ const FRACTIONS: [number, string][] = [
 const near = (a: number, b: number) => Math.abs(a - b) < 1e-6;
 
 /**
- * Quantidade em português: (1.5, 'tempo', 'tempos', true) → "1 tempo e meio".
- * `masc` escolhe "meio"/"meia".
+ * Quantidade por extenso: em português (1.5, 'tempo', 'tempos', true) → "1 tempo e meio"
+ * (`masc` escolhe "meio"/"meia"); em inglês (1.5, 'beat', 'beats') → "1½ beats".
  */
 export function amount(value: number, one: string, many: string, masc = true): string {
   const whole = Math.floor(value + 1e-9);
   const frac = value - whole;
+  if (getLang() === 'en') {
+    // inglês: "1 beat", "½ beat", "1½ beats", "⅓ beat"
+    if (near(frac, 0)) return `${whole} ${whole === 1 ? one : many}`;
+    const sym = near(frac, 0.5) ? '½' : FRACTIONS.find(([v]) => near(v, frac))?.[1];
+    if (sym) return whole === 0 ? `${sym} ${one}` : `${whole}${sym} ${many}`;
+    return `${value.toFixed(2)} ${many}`;
+  }
   const half = masc ? 'meio' : 'meia';
   if (near(frac, 0)) return `${whole} ${whole === 1 ? one : many}`;
   if (near(frac, 0.5)) return whole === 0 ? `${half} ${one}` : `${whole} ${whole === 1 ? one : many} e ${half}`;
@@ -116,6 +130,11 @@ export function amount(value: number, one: string, many: string, masc = true): s
   if (sym) return whole === 0 ? `${sym} de ${one}` : `${whole} e ${sym} ${many}`;
   return `${value.toFixed(2).replace('.', ',')} ${many}`;
 }
+
+const beatWord = () => tr('amount.beat');
+const beatsWord = () => tr('amount.beats');
+
+const capitalizeFirst = (s: string) => (getLang() === 'en' ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 
 function timeLabel(t: TimeSig): string {
   return `${t.beats}/${t.beatType}`;
@@ -126,12 +145,12 @@ export function describeDuration(f: Figure, t: TimeSig): string {
   const wholes = f.length ?? figureWholes(f.type, f.dots);
   const units = wholes * t.beatType;
   if (isCompound(t)) {
-    const unit = guide.figures[FIGURE_BY_DENOMINATOR[t.beatType] ?? 'eighth'].name;
+    const unit = guideTexts().figures[FIGURE_BY_DENOMINATOR[t.beatType] ?? 'eighth'].name;
     const units3 = units / 3;
-    const beats = near(units3, Math.round(units3)) && units3 >= 1 ? ` (${amount(units3, 'tempo', 'tempos')})` : '';
-    return `vale ${amount(units, unit, unit + 's', false)}${beats} em ${timeLabel(t)}`;
+    const beats = near(units3, Math.round(units3)) && units3 >= 1 ? ` (${amount(units3, beatWord(), beatsWord())})` : '';
+    return tr('duration.lastsCompound', { amount: amount(units, unit, unit + 's', false), beats, time: timeLabel(t) });
   }
-  return `vale ${amount(units, 'tempo', 'tempos')} em ${timeLabel(t)}`;
+  return tr('duration.lasts', { amount: amount(units, beatWord(), beatsWord()), time: timeLabel(t) });
 }
 
 /** Linha de figura para o cartão da nota: "Colcheia: vale ½ tempo em 2/4." */
@@ -144,13 +163,15 @@ export function figureLine(f: Figure, t: TimeSig, rest = false): string {
 // Armadura e tonalidade
 // ---------------------------------------------------------------------------
 
-const MAJOR = ['Dó♭', 'Sol♭', 'Ré♭', 'Lá♭', 'Mi♭', 'Si♭', 'Fá', 'Dó', 'Sol', 'Ré', 'Lá', 'Mi', 'Si', 'Fá♯', 'Dó♯'];
-const MINOR = ['Lá♭', 'Mi♭', 'Si♭', 'Fá', 'Dó', 'Sol', 'Ré', 'Lá', 'Mi', 'Si', 'Fá♯', 'Dó♯', 'Sol♯', 'Ré♯', 'Lá♯'];
+// Tonalidade maior e relativa menor de cada armadura (-7..+7), em letras; o nome sai no idioma da interface.
+const MAJOR: [Step, number][] = [['C', -1], ['G', -1], ['D', -1], ['A', -1], ['E', -1], ['B', -1], ['F', 0], ['C', 0], ['G', 0], ['D', 0], ['A', 0], ['E', 0], ['B', 0], ['F', 1], ['C', 1]];
+const MINOR: [Step, number][] = [['A', -1], ['E', -1], ['B', -1], ['F', 0], ['C', 0], ['G', 0], ['D', 0], ['A', 0], ['E', 0], ['B', 0], ['F', 1], ['C', 1], ['G', 1], ['D', 1], ['A', 1]];
+const tonicName = ([step, alter]: [Step, number]) => `${stepLabel(step)}${alter > 0 ? '♯' : alter < 0 ? '♭' : ''}`;
 
 /** Tonalidades maior e menor (relativa) de uma armadura. */
 export function keyNames(fifths: number): { major: string; minor: string } {
   const i = Math.max(-7, Math.min(7, fifths)) + 7;
-  return { major: `${MAJOR[i]} maior`, minor: `${MINOR[i]} menor` };
+  return { major: tr('key.major', { name: tonicName(MAJOR[i]) }), minor: tr('key.minor', { name: tonicName(MINOR[i]) }) };
 }
 
 const STEPS: Step[] = ['F', 'C', 'G', 'D', 'A', 'E', 'B'];
@@ -160,77 +181,77 @@ function alteredNotes(fifths: number): string {
   const sym = fifths > 0 ? '♯' : '♭';
   return order
     .filter((s) => keyAlter(fifths, s) !== 0)
-    .map((s) => `${stepPt(s)} → ${stepPt(s)}${sym}`)
+    .map((s) => `${stepLabel(s)} → ${stepLabel(s)}${sym}`)
     .join(', ');
 }
 
 function explainKey(el: Extract<ScoreElement, { kind: 'key' }>): GuideCard {
-  const k = guide.key;
+  const k = guideTexts().key;
   const names = keyNames(el.fifths);
   const tonality =
-    el.mode === 'major' ? `Tonalidade: ${names.major} (relativa: ${names.minor}).` :
-    el.mode === 'minor' ? `Tonalidade: ${names.minor} (relativa: ${names.major}).` :
-    `Tonalidade: ${names.major} ou ${names.minor} (a armadura sozinha não diz qual; a primeira e a última nota costumam dar a pista).`;
+    el.mode === 'major' ? tr('key.tonality', { name: names.major, other: names.minor }) :
+    el.mode === 'minor' ? tr('key.tonality', { name: names.minor, other: names.major }) :
+    tr('key.tonalityUnknown', { major: names.major, minor: names.minor });
   const parts: string[] = [];
   if (el.courtesy) parts.push(k.courtesy);
   if (el.fifths === 0) {
     if (el.previous) parts.push(k.cancel);
     parts.push(k.none);
   } else {
-    parts.push(`Valem em qualquer oitava: ${alteredNotes(el.fifths)}.`);
+    parts.push(tr('key.altered', { list: alteredNotes(el.fifths) }));
   }
   parts.push(tonality);
   const what = describeKey(el.fifths);
   return { title: `${k.title}`, text: `${what[0].toUpperCase()}${what.slice(1)}. ${parts.join(' ')}`, more: k.more };
 }
 
-// ---------------------------------------------------------------------------
-// Fórmula de compasso
-// ---------------------------------------------------------------------------
-
-const METER = ['', '', 'binário', 'ternário', 'quaternário'];
 
 function explainTime(el: Extract<ScoreElement, { kind: 'time' }>): GuideCard {
-  const g = guide.time;
-  const t = el.time;
-  const unitType = FIGURE_BY_DENOMINATOR[t.beatType];
-  const unit = unitType ? guide.figures[unitType].name : `1/${t.beatType} de semibreve`;
+  const g = guideTexts().time;
+  const ts = el.time;
+  const unitType = FIGURE_BY_DENOMINATOR[ts.beatType];
+  const unit = unitType ? guideTexts().figures[unitType].name : tr('time.beatFallback', { n: ts.beatType });
+  const meterWord = (beats: number) => (beats >= 2 && beats <= 4 ? tr(`time.meter.${beats as 2 | 3 | 4}`) : '');
   let text: string;
-  if (isCompound(t)) {
-    const beats = t.beats / 3;
-    const beatFig = FIGURE_BY_DENOMINATOR[t.beatType / 2];
-    const beatName = beatFig ? `${guide.figures[beatFig].name} pontuada` : 'figura pontuada';
-    const meter = METER[beats] ? `Compasso ${METER[beats]} composto: ` : 'Compasso composto: ';
-    text = `${meter}${t.beats} ${unit}s por compasso, agrupadas em ${beats} tempos de 3. Cada tempo vale uma ${beatName}.`;
+  if (isCompound(ts)) {
+    const beats = ts.beats / 3;
+    const beatFig = FIGURE_BY_DENOMINATOR[ts.beatType / 2];
+    const beat = beatFig ? figureName({ type: beatFig, dots: 1 }) : tr('time.dottedFallback');
+    const w = meterWord(beats);
+    const meter = w ? tr('time.compound', { meter: w }) : tr('time.compoundPlain');
+    text = tr('time.compoundText', { meter, count: ts.beats, unit: `${unit}s`.replace(/^(.*)$/, '$1'), beats, beat });
   } else {
-    const meter = METER[t.beats] ? `Compasso ${METER[t.beats]}: ` : '';
-    text = `${meter}${amount(t.beats, 'tempo', 'tempos')} por compasso; cada tempo vale uma ${unit}.`;
+    const w = meterWord(ts.beats);
+    const meter = w ? tr('time.simple', { meter: capitalizeFirst(w) }) : '';
+    text = tr('time.simpleText', { meter, amount: amount(ts.beats, beatWord(), beatsWord()), unit });
   }
   if (el.symbol === 'common') text = `${g.common} ${text}`;
   if (el.symbol === 'cut') text = `${g.cut} ${text}`;
-  const title = el.symbol === 'common' ? `${g.title} C` : el.symbol === 'cut' ? `${g.title} ¢` : `${g.title} ${timeLabel(t)}`;
+  const title = el.symbol === 'common' ? `${g.title} C` : el.symbol === 'cut' ? `${g.title} ¢` : `${g.title} ${timeLabel(ts)}`;
   return { title, text, more: g.more };
 }
+
 
 // ---------------------------------------------------------------------------
 // Sinais presos às notas
 // ---------------------------------------------------------------------------
 
 export function explainMarks(marks: NoteMark[]): GuideCard[] {
+  const guide = guideTexts();
   const cards: GuideCard[] = [];
   for (const m of marks) {
     switch (m.kind) {
       case 'articulation':
-        cards.push(pick<Entry>(guide.articulations, m.id));
+        cards.push(lookup<Entry>(guide.articulations, m.id));
         break;
       case 'ornament':
-        cards.push(pick<Entry>(guide.ornaments, m.id));
+        cards.push(lookup<Entry>(guide.ornaments, m.id));
         break;
       case 'grace':
         cards.push(m.slash ? guide.grace.acciaccatura : guide.grace.appoggiatura);
         break;
       case 'tuplet':
-        cards.push(pick<Entry>(guide.tuplet, String(m.n)));
+        cards.push(lookup<Entry>(guide.tuplet, String(m.n)));
         break;
       case 'tie':
         cards.push({ title: guide.tie.title, text: guide.tie.text });
@@ -250,11 +271,23 @@ export function explainMarks(marks: NoteMark[]): GuideCard[] {
 const normalize = (s: string) =>
   s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[.,;:!?()[\]"'’]/g, ' ').replace(/\s+/g, ' ').trim();
 
-const WORDS = [...guide.words]
-  .flatMap((w) => w.match.map((m) => ({ pattern: normalize(m), card: { title: w.title, text: w.text } as GuideCard })))
-  .sort((a, b) => b.pattern.length - a.pattern.length);
+type WordPattern = { pattern: string; card: GuideCard };
+const wordCache = new Map<string, WordPattern[]>();
 
-const DYNAMICS = guide.dynamics as unknown as Record<string, Entry | string>;
+/** Termos italianos (e outros) do guia, do mais longo ao mais curto, no idioma atual. */
+function words(): WordPattern[] {
+  const lang = getLang();
+  let list = wordCache.get(lang);
+  if (!list) {
+    list = [...guideTexts().words]
+      .flatMap((w) => w.match.map((m) => ({ pattern: normalize(m), card: { title: w.title, text: w.text } as GuideCard })))
+      .sort((a, b) => b.pattern.length - a.pattern.length);
+    wordCache.set(lang, list);
+  }
+  return list;
+}
+
+const dynamics = () => guideTexts().dynamics as unknown as Record<string, Entry | string>;
 
 const CHORD_RE = /^([A-G])([#♯b♭]?)((?:maj|min|dim|aug|sus|add|m|M|°|ø|\+|-|\d|\(|\)|#|♯|b|♭|\/[A-G][#♯b♭]?)*)$/;
 
@@ -263,21 +296,23 @@ export function explainChord(text: string): GuideCard | null {
   const m = CHORD_RE.exec(text.trim());
   if (!m) return null;
   const [, root, acc, rest] = m;
-  const accPt = acc === '#' || acc === '♯' ? '♯' : acc === 'b' || acc === '♭' ? '♭' : '';
+  const accSym = (a: string) => (a === '#' || a === '♯' ? '♯' : a === 'b' || a === '♭' ? '♭' : '');
   const body = rest.replace(/\/.*/, '');
   const bass = /\/([A-G])([#♯b♭]?)/.exec(rest);
-  let quality = 'maior';
-  if (/^(dim|°)/.test(body)) quality = 'diminuto';
-  else if (/^ø/.test(body) || /^m7\(?b5/.test(body)) quality = 'meio-diminuto';
-  else if (/^(aug|\+)/.test(body)) quality = 'aumentado';
-  else if (/^(min|m(?!aj)|-)/.test(body)) quality = 'menor';
-  else if (/^sus/.test(body)) quality = 'suspenso';
-  const seventh = /(maj7|7M|M7)/.test(body) ? ' com sétima maior' : /7/.test(body) && quality !== 'meio-diminuto' ? ' com sétima' : '';
-  const bassPt = bass ? `, com ${stepPt(bass[1] as Step)}${bass[2] ? (bass[2] === 'b' || bass[2] === '♭' ? '♭' : '♯') : ''} no baixo` : '';
+  let quality = tr('chord.major');
+  if (/^(dim|°)/.test(body)) quality = tr('chord.dim');
+  else if (/^ø/.test(body) || /^m7\(?b5/.test(body)) quality = tr('chord.halfdim');
+  else if (/^(aug|\+)/.test(body)) quality = tr('chord.aug');
+  else if (/^(min|m(?!aj)|-)/.test(body)) quality = tr('chord.minor');
+  else if (/^sus/.test(body)) quality = tr('chord.sus');
+  const seventh = /(maj7|7M|M7)/.test(body) ? tr('chord.maj7') : /7/.test(body) && quality !== tr('chord.halfdim') ? tr('chord.7') : '';
+  const bassText = bass ? tr('chord.bass', { note: `${stepLabel(bass[1] as Step)}${accSym(bass[2])}` }) : '';
   return {
-    title: `${guide.chord.title}: ${text.trim()}`,
-    text: `${stepPt(root as Step)}${accPt} ${quality}${seventh}${bassPt}. ${guide.chord.text}`,
-    more: guide.chord.more,
+    title: `${guideTexts().chord.title}: ${text.trim()}`,
+    text: tr('chord.card', {
+      root: `${stepLabel(root as Step)}${accSym(acc)}`, quality, seventh, bass: bassText, text: guideTexts().chord.text,
+    }),
+    more: guideTexts().chord.more,
   };
 }
 
@@ -292,7 +327,7 @@ export function explainText(text: string): GuideCard[] {
 
   const found: { at: number; card: GuideCard }[] = [];
   let rest = ` ${normalize(text)} `;
-  for (const w of WORDS) {
+  for (const w of words()) {
     const needle = ` ${w.pattern} `;
     const at = rest.indexOf(needle);
     if (at < 0) continue;
@@ -302,12 +337,12 @@ export function explainText(text: string): GuideCard[] {
   // dinâmicas: tokens em minúsculas como estão escritos (mf, p, sfz)
   const original = ` ${text.replace(/[.,;:!?()]/g, ' ')} `;
   for (const tok of new Set(original.split(/\s+/).filter(Boolean))) {
-    const d = DYNAMICS[tok];
+    const d = dynamics()[tok];
     if (d && typeof d !== 'string') {
-      found.push({ at: original.indexOf(` ${tok} `), card: { title: `${tok} (${d.title})`, text: d.text, more: guide.dynamics.more } });
+      found.push({ at: original.indexOf(` ${tok} `), card: { title: `${tok} (${d.title})`, text: d.text, more: guideTexts().dynamics.more } });
     }
   }
-  if (found.length === 0) return [{ ...guide.unknownText, text: `“${text.trim()}”. ${guide.unknownText.text}` }];
+  if (found.length === 0) return [{ ...guideTexts().unknownText, text: `“${text.trim()}”. ${guideTexts().unknownText.text}` }];
   return found.sort((a, b) => a.at - b.at).map((f) => f.card);
 }
 
@@ -316,20 +351,21 @@ export function explainText(text: string): GuideCard[] {
 // ---------------------------------------------------------------------------
 
 function explainClef(el: Extract<ScoreElement, { kind: 'clef' }>): GuideCard {
-  const c = guide.clefs as unknown as Record<string, Entry | string>;
+  const c = guideTexts().clefs as unknown as Record<string, Entry | string>;
   const id = el.sign === 'percussion' || el.sign === 'TAB' ? el.sign : `${el.sign}${el.line}`;
   const entry = (c[id] ?? c.other) as Entry;
-  const octave = el.octave < 0 ? guide.clefs.octaveDown : el.octave > 0 ? guide.clefs.octaveUp : '';
+  const octave = el.octave < 0 ? guideTexts().clefs.octaveDown : el.octave > 0 ? guideTexts().clefs.octaveUp : '';
   return { ...entry, text: entry.text + octave };
 }
 
 function explainRest(el: Extract<ScoreElement, { kind: 'rest' }>): GuideCard[] {
-  const r = guide.rest;
+  const r = guideTexts().rest;
   const main: GuideCard = el.wholeMeasure
-    ? { title: 'Pausa de compasso inteiro', text: r.wholeMeasure, more: r.more }
+    ? { title: tr('rest.wholeTitle'), text: r.wholeMeasure, more: r.more }
     : {
         title: figureName(el.figure, true).replace(/^./, (c) => c.toUpperCase()),
-        text: `${r.text} A ${figureName(el.figure, true)} ${describeDuration(el.figure, el.time)}.${el.figure.dots ? ' ' + (el.figure.dots === 1 ? guide.dot : guide.doubleDot) : ''}`,
+        text: tr('rest.text', { text: r.text, fig: figureName(el.figure, true), duration: describeDuration(el.figure, el.time) }) +
+          (el.figure.dots ? ' ' + (el.figure.dots === 1 ? guideTexts().dot : guideTexts().doubleDot) : ''),
         more: r.more,
       };
   return [main, ...explainMarks(el.marks)];
@@ -341,16 +377,16 @@ function explainTempo(el: Extract<ScoreElement, { kind: 'tempo' }>): GuideCard[]
   const cards: GuideCard[] = [];
   if (el.bpm > 0) {
     cards.push({
-      title: `${guide.tempo.title}: ${symbol || fig} = ${Math.round(el.bpm)}`,
-      text: `${Math.round(el.bpm)} batidas por minuto, cada batida uma ${fig}. Ajuste o metrônomo em ${Math.round(el.bpm)}.`,
-      more: guide.tempo.more,
+      title: `${guideTexts().tempo.title}: ${symbol || fig} = ${Math.round(el.bpm)}`,
+      text: tr('tempo.text', { bpm: Math.round(el.bpm), fig }),
+      more: guideTexts().tempo.more,
     });
   }
   if (el.label.trim()) {
-    const words = explainText(el.label).filter((c) => c.title !== guide.unknownText.title);
-    cards.push(...words);
+    const known = explainText(el.label).filter((c) => c.title !== guideTexts().unknownText.title);
+    cards.push(...known);
   }
-  if (cards.length === 0) cards.push({ title: guide.tempo.title, text: 'Indicação de andamento.', more: guide.tempo.more });
+  if (cards.length === 0) cards.push({ title: guideTexts().tempo.title, text: tr('tempo.generic'), more: guideTexts().tempo.more });
   return cards;
 }
 
@@ -361,12 +397,12 @@ export function explainElement(el: ScoreElement): GuideCard[] {
     case 'key': return [explainKey(el)];
     case 'time': return [explainTime(el)];
     case 'rest': return explainRest(el);
-    case 'tie': return [guide.tie];
-    case 'slur': return [guide.slur];
+    case 'tie': return [guideTexts().tie];
+    case 'slur': return [guideTexts().slur];
     case 'tempo': return explainTempo(el);
     case 'text': return explainText(el.text);
     case 'measureNumber':
-      return [{ title: `${guide.measureNumber.title}: ${el.number}`, text: guide.measureNumber.text }];
-    case 'barline': return [guide.barlines[el.barline]];
+      return [{ title: `${guideTexts().measureNumber.title}: ${el.number}`, text: guideTexts().measureNumber.text }];
+    case 'barline': return [guideTexts().barlines[el.barline]];
   }
 }

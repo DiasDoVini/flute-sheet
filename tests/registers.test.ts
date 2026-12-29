@@ -18,7 +18,7 @@ describe('guia dos registros', () => {
   });
 
   it('harmônicos do Dó grave: Dó4, Dó5, Sol5, Dó6', () => {
-    expect(harmonics.notes).toEqual([60, 72, 79, 84]);
+    expect(harmonics().notes).toEqual([60, 72, 79, 84]);
   });
 
   it('medidores vão do grave ao agudo na direção certa', () => {

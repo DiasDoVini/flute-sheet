@@ -5,6 +5,8 @@
  * Convenção de oitava: científica, C4 = Dó central = MIDI 60.
  */
 
+import { getLang, t } from './i18n';
+
 export type Step = 'C' | 'D' | 'E' | 'F' | 'G' | 'A' | 'B';
 
 export interface PlainPitch {
@@ -49,7 +51,7 @@ export function noteNameAscii(p: PlainPitch): string {
   return `${p.step}${acc}${p.octave}`;
 }
 
-/** "Si bemol 4", "Dó sustenido 5", "Lá 5" */
+/** "Si bemol 4", "Dó sustenido 5", "Lá 5" (sempre em português) */
 export function noteNamePt(p: PlainPitch): string {
   const acc =
     p.alter === 1 ? ' sustenido' :
@@ -63,6 +65,22 @@ export function stepPt(step: Step): string {
   return STEP_PT[step];
 }
 
+/** Nome da nota no idioma da interface: "Si" em português, "B" em inglês. */
+export function stepLabel(step: Step): string {
+  return getLang() === 'pt-BR' ? STEP_PT[step] : step;
+}
+
+/** Nome por extenso no idioma da interface: "Si bemol 4" / "B flat 4". */
+export function noteNameSpoken(p: PlainPitch): string {
+  if (getLang() === 'pt-BR') return noteNamePt(p);
+  const acc =
+    p.alter === 1 ? ` ${t('note.sharp')}` :
+    p.alter === -1 ? ` ${t('note.flat')}` :
+    p.alter === 2 ? ` ${t('note.doubleSharp')}` :
+    p.alter === -2 ? ` ${t('note.doubleFlat')}` : '';
+  return t('note.spoken', { step: p.step, acc, octave: p.octave });
+}
+
 /** Alteração que a armadura (em quintas: -7..+7) impõe a cada nota. */
 export function keyAlter(fifths: number, step: Step): number {
   if (fifths > 0) return SHARP_ORDER.indexOf(step) < fifths ? 1 : 0;
@@ -70,20 +88,23 @@ export function keyAlter(fifths: number, step: Step): number {
   return 0;
 }
 
-/** "armadura de 1 bemol (Si♭)" / "armadura de 2 sustenidos (Fá♯, Dó♯)" / "sem alterações na armadura" */
-export function describeKey(fifths: number): string {
-  if (fifths === 0) return 'armadura sem alterações';
+/** "1 bemol (Si♭)" / "2 sustenidos (Fá♯, Dó♯)" (sem o prefixo "armadura de"). Vazio se não há alterações. */
+export function describeKeyShort(fifths: number): string {
+  if (fifths === 0) return '';
   const n = Math.abs(fifths);
   const order = fifths > 0 ? SHARP_ORDER : FLAT_ORDER;
   const sym = fifths > 0 ? '♯' : '♭';
-  const names = order.slice(0, n).map((s) => `${STEP_PT[s]}${sym}`).join(', ');
-  const word = fifths > 0 ? (n > 1 ? 'sustenidos' : 'sustenido') : (n > 1 ? 'bemóis' : 'bemol');
-  return `armadura de ${n} ${word} (${names})`;
+  const names = order.slice(0, n).map((s) => `${stepLabel(s)}${sym}`).join(', ');
+  const word = t(`key.${fifths > 0 ? 'sharp' : 'flat'}.${n > 1 ? 'many' : 'one'}`);
+  return `${n} ${word} (${names})`;
 }
 
-// ---------------------------------------------------------------------------
-// Origem do acidente
-// ---------------------------------------------------------------------------
+/** "armadura de 1 bemol (Si♭)" / "key signature of 1 flat (B♭)" / sem alterações */
+export function describeKey(fifths: number): string {
+  if (fifths === 0) return t('key.sigNone');
+  return t('key.sigOf', { what: describeKeyShort(fifths) });
+}
+
 
 export type AccidentalOrigin =
   /** Nota natural, sem alteração nenhuma */
@@ -154,56 +175,51 @@ export function analyzeAccidentals(
 }
 
 export interface OriginText {
-  /** Rótulo curto para um selo: "armadura", "acidente", "bequadro"... */
+  /** Identificador do selo (classe CSS): "armadura", "acidente", "bequadro"... */
   badge: string;
+  /** Rótulo do selo no idioma da interface */
+  label: string;
   /** Frase explicando por que a nota é aquela */
   text: string;
 }
 
-/** Texto em português explicando a origem do acidente. */
+/** Texto explicando a origem do acidente, no idioma da interface. */
 export function describeOrigin(origin: AccidentalOrigin, pitch: PlainPitch, fifths: number): OriginText {
-  const name = `${STEP_PT[pitch.step]}${accidentalSymbol(pitch.alter)}`;
-  const acc = (alter: number) => (alter > 0 ? 'sustenido' : 'bemol');
+  const name = `${stepLabel(pitch.step)}${accidentalSymbol(pitch.alter)}`;
+  const acc = (alter: number) => (alter > 0 ? t('note.sharp') : t('note.flat'));
+  const make = (badge: 'natural' | 'armadura' | 'bequadro' | 'acidente' | 'ligada', text: string): OriginText =>
+    ({ badge, label: t(`origin.label.${badge}`), text });
 
   switch (origin.kind) {
     case 'natural':
-      return { badge: 'natural', text: `${name} — nota natural, sem alteração.` };
+      return make('natural', t('origin.natural', { name }));
 
     case 'key':
-      return {
-        badge: 'armadura',
-        text: `${name} — ${acc(origin.alter)} vindo da ${describeKey(fifths)}.`,
-      };
+      return make('armadura', t('origin.key', { name, acc: acc(origin.alter), key: describeKey(fifths) }));
 
     case 'written': {
       if (origin.alter === 0) {
         const what = origin.cancels === 'key'
-          ? `cancela o ${acc(keyAlter(fifths, pitch.step))} da armadura`
+          ? t('origin.cancelsKey', { acc: acc(keyAlter(fifths, pitch.step)) })
           : origin.cancels === 'earlier'
-            ? 'cancela o acidente escrito antes neste compasso'
-            : 'cancela a alteração anterior';
-        return { badge: 'bequadro', text: `${name} — bequadro (♮) escrito aqui: ${what}. Vale até o fim do compasso.` };
+            ? t('origin.cancelsEarlier')
+            : t('origin.cancelsPrev');
+        return make('bequadro', t('origin.writtenNatural', { name, what }));
       }
-      const extra = origin.cancels === 'earlier' ? ' Troca o acidente anterior do compasso.' : '';
-      return {
-        badge: 'acidente',
-        text: `${name} — ${acc(origin.alter)} escrito aqui, fora da armadura. Vale até o fim do compasso.${extra}`,
-      };
+      const extra = origin.cancels === 'earlier' ? t('origin.swap') : '';
+      return make('acidente', t('origin.writtenAcc', { name, acc: acc(origin.alter), extra }));
     }
 
     case 'carried':
       return origin.alter === 0
-        ? { badge: 'bequadro', text: `${name} — o bequadro escrito antes neste compasso ainda vale.` }
-        : { badge: 'acidente', text: `${name} — o ${acc(origin.alter)} escrito antes neste compasso ainda vale.` };
+        ? make('bequadro', t('origin.carriedNatural', { name }))
+        : make('acidente', t('origin.carriedAcc', { name, acc: acc(origin.alter) }));
 
     case 'tied':
-      return { badge: 'ligada', text: `${name} — ligada à nota anterior: o som continua, não toque de novo.` };
+      return make('ligada', t('origin.tied', { name }));
   }
 }
 
-// ---------------------------------------------------------------------------
-// Registro da flauta
-// ---------------------------------------------------------------------------
 
 export interface Register {
   id: 'grave' | 'medio' | 'agudo';
@@ -213,7 +229,6 @@ export interface Register {
 
 /** Registro (oitava) da flauta e uma dica de sopro. */
 export function registerOf(midi: number): Register {
-  if (midi < 72) return { id: 'grave', label: 'registro grave', hint: 'Sopro calmo e relaxado, ar mais lento.' };
-  if (midi < 84) return { id: 'medio', label: 'registro médio', hint: 'Mesmo dedilhado de uma oitava abaixo; sopro mais rápido e firme.' };
-  return { id: 'agudo', label: 'registro agudo', hint: 'Sopro bem rápido e focado; dedilhados mudam.' };
+  const id: Register['id'] = midi < 72 ? 'grave' : midi < 84 ? 'medio' : 'agudo';
+  return { id, label: t(`register.${id}.label`), hint: t(`register.${id}.hint`) };
 }

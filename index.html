@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,39 +9,40 @@
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Flauta">
-  <title>Flauta Partitura</title>
+  <meta name="apple-mobile-web-app-title" content="Flute">
+  <title>Flute Sheet</title>
 </head>
 <body>
   <div id="app">
     <header class="bar">
-      <h1 id="title">Flauta Partitura</h1>
+      <h1 id="title">Flute Sheet</h1>
       <div class="bar-actions">
-        <select id="staff-select" aria-label="Pauta da flauta" hidden></select>
-        <button id="zoom-out" class="btn icon" aria-label="Diminuir partitura" title="Diminuir partitura">A−</button>
-        <button id="zoom-in" class="btn icon" aria-label="Aumentar partitura" title="Aumentar partitura">A+</button>
-        <button id="btn-help" class="btn icon" aria-label="Referência: figuras, claves, armaduras, sinais" title="Referência">?</button>
-        <button id="btn-library" class="btn primary" aria-haspopup="dialog">Partituras</button>
+        <select id="staff-select" aria-label="Flute staff" data-i18n-aria-label="staff.label" hidden></select>
+        <button id="zoom-out" class="btn icon" aria-label="Make score smaller" title="Make score smaller" data-i18n-aria-label="zoom.out" data-i18n-title="zoom.out">A−</button>
+        <button id="zoom-in" class="btn icon" aria-label="Make score larger" title="Make score larger" data-i18n-aria-label="zoom.in" data-i18n-title="zoom.in">A+</button>
+        <button id="btn-help" class="btn icon" aria-label="Reference: note values, clefs, key signatures, symbols" title="Reference" data-i18n-aria-label="help.aria" data-i18n-title="help.title">?</button>
+        <button id="btn-library" class="btn primary" aria-haspopup="dialog" data-i18n="library.button">Scores</button>
       </div>
     </header>
 
     <main id="score-scroll">
       <div id="score-paper"><div id="score"></div><div id="study-layer" aria-hidden="true" hidden></div></div>
       <div id="empty" class="empty">
-        <p class="empty-title">Abra uma partitura MusicXML</p>
-        <p>No MuseScore: <em>Arquivo → Exportar → MusicXML</em> (.musicxml ou .mxl).</p>
-        <p><button id="btn-library-empty" class="btn primary">Partituras salvas</button> <button id="btn-sample" class="btn">Carregar exemplo</button></p>
+        <p class="empty-title" data-i18n="empty.title">Open a MusicXML score</p>
+        <p data-i18n-html="empty.hint">In MuseScore: <em>File → Export → MusicXML</em> (.musicxml or .mxl).</p>
+        <p><button id="btn-library-empty" class="btn primary" data-i18n="empty.library">Saved scores</button> <button id="btn-sample" class="btn" data-i18n="empty.sample">Load example</button></p>
+        <p class="lang-row"><label><span data-i18n="lang.label">Language</span> <select class="lang-select" id="empty-lang"></select></label></p>
       </div>
       <p id="error" class="error" role="alert" hidden></p>
     </main>
 
-    <section id="panel" aria-label="Nota atual">
+    <section id="panel" aria-label="Current note" data-i18n-aria-label="panel.label">
       <div class="p-top">
         <div id="p-info" class="p-info" aria-live="polite"></div>
         <div class="p-nav">
-          <button id="btn-prev" class="btn nav" aria-label="Nota anterior">◀</button>
-          <button id="btn-next" class="btn nav" aria-label="Próxima nota">▶</button>
-          <button id="btn-play" class="btn nav play" aria-label="Tocar a partitura" title="Tocar (barra de espaço)" aria-pressed="false">
+          <button id="btn-prev" class="btn nav" aria-label="Previous note" data-i18n-aria-label="nav.prev">◀</button>
+          <button id="btn-next" class="btn nav" aria-label="Next note" data-i18n-aria-label="nav.next">▶</button>
+          <button id="btn-play" class="btn nav play" aria-label="Play the score" title="Play (space bar)" data-i18n-aria-label="play.start" data-i18n-title="play.title" aria-pressed="false">
             <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
             <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
           </button>
@@ -49,43 +50,44 @@
       </div>
       <div id="p-detail" class="p-detail" aria-live="polite"></div>
       <div id="playbar" class="playbar" hidden>
-        <button id="btn-stop" class="btn icon" aria-label="Parar e voltar ao começo" title="Parar e voltar ao começo">■</button>
-        <div class="tempo" role="group" aria-label="Andamento">
-          <button id="tempo-down" class="btn icon" aria-label="Mais devagar">−</button>
+        <button id="btn-stop" class="btn icon" aria-label="Stop and go back to the start" title="Stop and go back to the start" data-i18n-aria-label="play.stop" data-i18n-title="play.stop">■</button>
+        <div class="tempo" role="group" aria-label="Tempo" data-i18n-aria-label="tempo.group">
+          <button id="tempo-down" class="btn icon" aria-label="Slower" data-i18n-aria-label="tempo.slower">−</button>
           <output id="tempo-label" aria-live="polite"></output>
-          <button id="tempo-up" class="btn icon" aria-label="Mais rápido">+</button>
+          <button id="tempo-up" class="btn icon" aria-label="Faster" data-i18n-aria-label="tempo.faster">+</button>
         </div>
-        <label class="toggle"><input id="opt-metronome" type="checkbox"> Metrônomo</label>
-        <label class="toggle"><input id="opt-countin" type="checkbox"> Contagem</label>
+        <label class="toggle"><input id="opt-metronome" type="checkbox"> <span data-i18n="opt.metronome">Metronome</span></label>
+        <label class="toggle"><input id="opt-countin" type="checkbox"> <span data-i18n="opt.countin">Count-in</span></label>
       </div>
       <div id="p-diagram" class="p-diagram"></div>
     </section>
 
     <section id="ref" class="ref" role="dialog" aria-labelledby="ref-title" hidden>
       <header class="ref-head">
-        <h2 id="ref-title">Referência</h2>
-        <button id="ref-close" class="btn icon" aria-label="Fechar referência">✕</button>
+        <h2 id="ref-title" data-i18n="ref.title">Reference</h2>
+        <button id="ref-close" class="btn icon" aria-label="Close reference" data-i18n-aria-label="ref.close">✕</button>
       </header>
       <div class="ref-scroll" id="ref-body-wrap">
+        <p class="lang-row"><label><span data-i18n="lang.label">Language</span> <select class="lang-select" id="ref-lang"></select></label></p>
         <label class="study">
           <input id="study-toggle" type="checkbox">
-          <span><strong>Modo estudo</strong><br>Sublinha na partitura tudo o que dá para tocar e ver a explicação: clave, armadura, compasso, pausas, ligaduras, dinâmicas, textos.</span>
+          <span><strong data-i18n="study.title">Study mode</strong><br><span data-i18n="study.text">Underlines everything on the score that you can tap for an explanation: clef, key signature, time signature, rests, ties, dynamics, text.</span></span>
         </label>
-        <nav id="ref-nav" class="ref-nav" aria-label="Seções da referência"></nav>
+        <nav id="ref-nav" class="ref-nav" aria-label="Reference sections" data-i18n-aria-label="ref.nav"></nav>
         <div id="ref-body" class="ref-body"></div>
       </div>
     </section>
 
     <section id="lib" class="ref lib" role="dialog" aria-labelledby="lib-title" hidden>
       <header class="ref-head">
-        <h2 id="lib-title">Partituras</h2>
-        <button id="lib-close" class="btn icon" aria-label="Fechar lista de partituras">✕</button>
+        <h2 id="lib-title" data-i18n="lib.title">Scores</h2>
+        <button id="lib-close" class="btn icon" aria-label="Close score list" data-i18n-aria-label="lib.close">✕</button>
       </header>
       <div class="ref-scroll">
-        <label class="btn primary lib-add" for="file">Enviar partitura
+        <label class="btn primary lib-add" for="file"><span data-i18n="lib.upload">Upload score</span>
           <input id="file" type="file" accept=".musicxml,.xml,.mxl,application/vnd.recordare.musicxml+xml,application/vnd.recordare.musicxml" hidden>
         </label>
-        <p class="lib-hint">Ao enviar, a partitura abre e fica salva aqui para os próximos acessos (MusicXML: .mxl, .musicxml ou .xml).</p>
+        <p class="lib-hint" data-i18n="lib.hint">When you upload, the score opens and stays saved here for next time (MusicXML: .mxl, .musicxml or .xml).</p>
         <p id="lib-status" class="lib-status" role="status" hidden></p>
         <ul id="lib-list" class="lib-list"></ul>
       </div>
@@ -93,7 +95,7 @@
 
     <dialog id="reg-dialog" class="reg-dialog" aria-labelledby="reg-dialog-title"></dialog>
 
-    <aside id="popover" class="popover" role="dialog" aria-label="Detalhes da nota" hidden></aside>
+    <aside id="popover" class="popover" role="dialog" aria-label="Note details" data-i18n-aria-label="popover.label" hidden></aside>
   </div>
   <script type="module" src="/src/main.ts"></script>
 </body>

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { OpenSheetMusicDisplay } from 'opensheetmusicdisplay';
 import { beatUnit, buildTimeline, Sequencer, type TimelineItem } from '../src/timeline';
 
-const xml = readFileSync('src/exemplo.musicxml', 'utf-8');
+const xml = readFileSync('src/example.pt-BR.musicxml', 'utf-8');
 
 async function sampleTimeline() {
   const osmd = new OpenSheetMusicDisplay(document.createElement('div'), { autoResize: false });

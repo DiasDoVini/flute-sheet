@@ -1,0 +1,277 @@
+{
+  "figures": {
+    "maxima": { "name": "maxima", "rest": "maxima rest" },
+    "long": { "name": "long", "rest": "long rest" },
+    "breve": { "name": "breve", "rest": "breve rest" },
+    "whole": { "name": "whole note", "rest": "whole rest" },
+    "half": { "name": "half note", "rest": "half rest" },
+    "quarter": { "name": "quarter note", "rest": "quarter rest" },
+    "eighth": { "name": "eighth note", "rest": "eighth rest" },
+    "16th": { "name": "16th note", "rest": "16th rest" },
+    "32nd": { "name": "32nd note", "rest": "32nd rest" },
+    "64th": { "name": "64th note", "rest": "64th rest" },
+    "128th": { "name": "128th note", "rest": "128th rest" }
+  },
+
+  "clefs": {
+    "G2": {
+      "title": "Treble clef (G clef)",
+      "text": "The clef curls around the 2nd line (counting from the bottom): that line is G4, the G just above middle C. It is the flute's clef.",
+      "more": "The lines, bottom to top, are E4, G4, B4, D5 and F5. The spaces are F4, A4, C5 and E5. Middle C (C4) sits on a ledger line below the staff, and it is the lowest note of a flute with C foot joint."
+    },
+    "G1": {
+      "title": "G clef on the 1st line",
+      "text": "French violin clef: the 1st line is G4. Rare today; it appears in old music for violin and flute."
+    },
+    "F4": {
+      "title": "Bass clef (F clef)",
+      "text": "The two dots surround the 4th line: that line is F3, the F below middle C. Used by low instruments (bassoon, cello, tuba, the piano's left hand).",
+      "more": "The flute does not read bass clef. If the chosen staff is in this clef, it is probably another instrument's part: switch staves with the selector in the top bar."
+    },
+    "F3": {
+      "title": "F clef on the 3rd line",
+      "text": "Baritone F clef: the 3rd line is F3. Rare, found in old music."
+    },
+    "C3": {
+      "title": "C clef (alto)",
+      "text": "The center of the clef marks the 3rd (middle) line: that line is middle C (C4). It is the viola's clef.",
+      "more": "Not used by the flute. In a C clef, the line the clef points to is always middle C; only which line it is changes."
+    },
+    "C4": {
+      "title": "C clef (tenor)",
+      "text": "The center of the clef marks the 4th line: that line is middle C (C4). Used for the high notes of bassoon, cello and trombone."
+    },
+    "C1": {
+      "title": "C clef on the 1st line",
+      "text": "Soprano clef: the 1st line is middle C. Found in old editions of vocal music."
+    },
+    "C2": {
+      "title": "C clef on the 2nd line",
+      "text": "Mezzo-soprano clef: the 2nd line is middle C. Rare."
+    },
+    "C5": {
+      "title": "C clef on the 5th line",
+      "text": "Baritone clef: the 5th line is middle C. Rare."
+    },
+    "percussion": {
+      "title": "Percussion clef",
+      "text": "For unpitched instruments (drum kit, tambourine). Each line or space is an instrument, not a note."
+    },
+    "TAB": {
+      "title": "Tablature",
+      "text": "Each line is a string (guitar, bass) and the number is the fret. It does not apply to the flute."
+    },
+    "other": {
+      "title": "Clef",
+      "text": "The clef says which note sits on each line of the staff."
+    },
+    "octaveDown": " The 8 below the clef means the sound is an octave lower than written.",
+    "octaveUp": " The 8 above the clef means the sound is an octave higher than written."
+  },
+
+  "key": {
+    "title": "Key signature",
+    "more": "The key signature applies to every octave and every measure until another one appears. An accidental written on a note (♯, ♭, ♮) overrides it, but only until the end of that measure. Order of sharps: F, C, G, D, A, E, B. Order of flats: B, E, A, D, G, C, F (the same, reversed).",
+    "none": "No sharps or flats: all notes are natural unless a written accidental appears.",
+    "courtesy": "Warning at the end of the line: the key signature changes in the next measure.",
+    "cancel": "The naturals (♮) cancel the previous key signature."
+  },
+
+  "time": {
+    "title": "Time signature",
+    "more": "The top number is how many beats (or note values) fit in the measure; the bottom number is the note value that gets one beat: 2 = half note, 4 = quarter note, 8 = eighth note, 16 = 16th note. In compound meters (6/8, 9/8, 12/8), each beat is a dotted quarter note, which divides into three eighth notes.",
+    "common": "C is the same as 4/4.",
+    "cut": "Cut C (alla breve) is the same as 2/2: count in 2, with the half note getting one beat."
+  },
+
+  "measureNumber": {
+    "title": "Measure number",
+    "text": "Helps you find your place (\"let's start from measure 17\"). It usually appears at the start of each line."
+  },
+
+  "tie": {
+    "title": "Tie",
+    "text": "Joins two notes of the same pitch: play once and hold for the sum of both durations. Do not tongue the second note.",
+    "more": "If the first note has an accidental, the tie carries that accidental to the next note, even across the barline."
+  },
+
+  "slur": {
+    "title": "Slur",
+    "text": "Joins different notes: play them all in one breath, tonguing only the first note.",
+    "more": "Also called a phrase mark. When it joins notes of the same pitch it becomes a tie (see the difference: here the notes are different)."
+  },
+
+  "tempo": {
+    "title": "Tempo (metronome)",
+    "more": "Start slower than marked and raise the metronome little by little. Playing it right and slow is worth more than wrong and fast."
+  },
+
+  "rest": {
+    "title": "Rest",
+    "text": "Silence: don't blow, and count the rest's duration.",
+    "wholeMeasure": "Whole-measure rest: stay silent for the entire measure, whatever the time signature.",
+    "more": "Use rests to breathe. On the flute, taking a deep, quick breath through the mouth during rests keeps you from running out of air mid-phrase."
+  },
+
+  "dot": "Dot: adds half of the note's value.",
+  "doubleDot": "Two dots: add half the value plus another quarter.",
+
+  "barlines": {
+    "repeat-start": {
+      "title": "Start of repeat",
+      "text": "Double barline with two dots facing right: marks where to go back to when the end-of-repeat sign appears."
+    },
+    "repeat-end": {
+      "title": "End of repeat",
+      "text": "Double barline with two dots facing left: go back to the start of the repeat (or to the beginning of the piece, if no start is marked) and play again.",
+      "more": "On the second time, keep going. If there are 1st and 2nd endings, on the repeat skip the 1st ending and go straight to the 2nd."
+    },
+    "repeat-both": {
+      "title": "End and start of repeat",
+      "text": "Ends one repeat and starts another: repeat the previous section, then the next one."
+    },
+    "final": {
+      "title": "Final barline",
+      "text": "One thin and one thick line: the end of the piece (or of the movement)."
+    },
+    "double": {
+      "title": "Double barline",
+      "text": "Two thin lines: separates sections of the music, often before a change of key, meter or character."
+    },
+    "ending": {
+      "title": "Volta bracket (1st and 2nd endings)",
+      "text": "A bracket with a number above the measures: the first time play ending 1; when repeating, skip to ending 2."
+    }
+  },
+
+  "articulations": {
+    "staccato": { "title": "Staccato", "symbol": "•", "text": "A dot above or below the note: short and detached. On the flute, a light tongue stroke and cut the air right after." },
+    "staccatissimo": { "title": "Staccatissimo", "symbol": "▾", "text": "A wedge: even shorter and drier than staccato." },
+    "tenuto": { "title": "Tenuto", "symbol": "–", "text": "A small dash: hold the note for its full value, with a slight emphasis." },
+    "accent": { "title": "Accent", "symbol": ">", "text": "A stronger attack at the start of the note, then return to the normal dynamic." },
+    "strongaccent": { "title": "Marcato", "symbol": "^", "text": "A strong accent, more marked than >." },
+    "softaccent": { "title": "Soft accent", "symbol": "<>", "text": "A light emphasis that swells and fades within the note." },
+    "detachedlegato": { "title": "Portato", "symbol": "–•", "text": "A dash with a dot: notes slightly separated, but not short." },
+    "fermata": { "title": "Fermata", "symbol": "𝄐", "text": "Hold the note (or rest) longer than its written value, at your discretion. Then resume the tempo." },
+    "breathmark": { "title": "Breath mark", "symbol": "’", "text": "A comma above the staff: a place to breathe." },
+    "caesura": { "title": "Caesura", "symbol": "//", "text": "Two slanted slashes: a brief silent pause, cutting the sound off before going on." },
+    "stress": { "title": "Stress", "symbol": "'", "text": "Give this note a little more weight." },
+    "unstress": { "title": "Unstress", "symbol": "˘", "text": "Play this note lighter than its neighbors." },
+    "other": { "title": "Articulation", "symbol": "", "text": "A sign that changes how the note is attacked or sustained." }
+  },
+
+  "ornaments": {
+    "trill": { "title": "Trill", "symbol": "tr", "text": "Alternate quickly between the written note and the note above it (in the scale), for the length of the note.", "more": "Many flute trills use special trill fingerings. Check a trill chart or ask your teacher." },
+    "mordent": { "title": "Mordent", "symbol": "", "text": "The written note, the note below, and back to the written note, very fast." },
+    "invertedmordent": { "title": "Upper mordent", "symbol": "", "text": "The written note, the note above, and back to the written note, very fast." },
+    "turn": { "title": "Turn", "symbol": "", "text": "Circles the note: the one above, the written one, the one below, and the written one again." },
+    "invertedturn": { "title": "Inverted turn", "symbol": "", "text": "Circles the note starting from below: the one below, the written one, the one above, and the written one." },
+    "other": { "title": "Ornament", "symbol": "", "text": "A melodic decoration around the note." }
+  },
+
+  "grace": {
+    "acciaccatura": { "title": "Acciaccatura (crushed grace note)", "text": "A small note with a slash through it: play it as fast as possible, right before the main note, which gets the emphasis." },
+    "appoggiatura": { "title": "Appoggiatura", "text": "A small note without a slash: takes part of the main note's time and usually gets the emphasis." }
+  },
+
+  "tuplet": {
+    "3": { "title": "Triplet", "text": "Three notes in the time of two of the same value." },
+    "5": { "title": "Quintuplet", "text": "Five notes in the time of four of the same value." },
+    "6": { "title": "Sextuplet", "text": "Six notes in the time of four of the same value." },
+    "2": { "title": "Duplet", "text": "Two notes in the time of three, common in compound meters." },
+    "other": { "title": "Tuplet", "text": "A group with a different number of notes than normal for that beat. The number above says how many notes are in the group." }
+  },
+
+  "dynamics": {
+    "pppp": { "title": "pianissississimo", "text": "As soft as possible." },
+    "ppp": { "title": "pianississimo", "text": "Very, very soft." },
+    "pp": { "title": "pianissimo", "text": "Very soft." },
+    "p": { "title": "piano", "text": "Soft." },
+    "mp": { "title": "mezzo-piano", "text": "Moderately soft." },
+    "mf": { "title": "mezzo-forte", "text": "Moderately loud." },
+    "f": { "title": "forte", "text": "Loud." },
+    "ff": { "title": "fortissimo", "text": "Very loud." },
+    "fff": { "title": "fortississimo", "text": "Very, very loud." },
+    "ffff": { "title": "fortissississimo", "text": "As loud as possible." },
+    "sf": { "title": "sforzato", "text": "A sudden, strong accent on this note only." },
+    "sfz": { "title": "sforzando", "text": "A sudden, strong accent on this note only." },
+    "sffz": { "title": "sforzatissimo", "text": "A sudden, very strong accent." },
+    "sfp": { "title": "sforzando-piano", "text": "A strong attack, then soft right away." },
+    "fp": { "title": "forte-piano", "text": "A strong attack, then soft immediately after." },
+    "fz": { "title": "forzando", "text": "A strong accent on this note." },
+    "rf": { "title": "rinforzando", "text": "A sudden reinforcement of the sound." },
+    "rfz": { "title": "rinforzando", "text": "A sudden reinforcement of the sound." },
+    "more": "Dynamics are the loudness of the sound. On the flute, soft tends to lower the pitch and loud tends to raise it: adjust the air direction and the lip opening to compensate."
+  },
+
+  "words": [
+    { "match": ["grave"], "title": "Grave", "text": "Very slow and solemn tempo." },
+    { "match": ["largo"], "title": "Largo", "text": "Very slow and broad tempo." },
+    { "match": ["larghetto"], "title": "Larghetto", "text": "A little less slow than Largo." },
+    { "match": ["lento"], "title": "Lento", "text": "Slow tempo." },
+    { "match": ["adagio"], "title": "Adagio", "text": "Slow, calm tempo." },
+    { "match": ["andante"], "title": "Andante", "text": "Moderate tempo, \"walking\"." },
+    { "match": ["andantino"], "title": "Andantino", "text": "A little more flowing than Andante." },
+    { "match": ["moderato"], "title": "Moderato", "text": "Moderate tempo." },
+    { "match": ["allegretto"], "title": "Allegretto", "text": "Moderately fast, lighter than Allegro." },
+    { "match": ["allegro"], "title": "Allegro", "text": "Fast and cheerful." },
+    { "match": ["vivace", "vivo"], "title": "Vivace", "text": "Fast and lively." },
+    { "match": ["presto"], "title": "Presto", "text": "Very fast." },
+    { "match": ["prestissimo"], "title": "Prestissimo", "text": "As fast as possible." },
+    { "match": ["rit", "ritard", "ritardando"], "title": "ritardando (rit.)", "text": "Gradually slow down." },
+    { "match": ["rall", "rallentando"], "title": "rallentando (rall.)", "text": "Gradually slow down." },
+    { "match": ["ritenuto", "riten"], "title": "ritenuto", "text": "Slower all at once (not gradually)." },
+    { "match": ["accel", "accelerando"], "title": "accelerando (accel.)", "text": "Gradually speed up." },
+    { "match": ["a tempo"], "title": "a tempo", "text": "Return to the earlier tempo (after a rit. or accel.)." },
+    { "match": ["tempo primo", "tempo i"], "title": "Tempo I", "text": "Return to the tempo at the beginning." },
+    { "match": ["rubato"], "title": "rubato", "text": "Flexible tempo: lengthen and shorten notes with expressive freedom." },
+    { "match": ["cresc", "crescendo"], "title": "crescendo (cresc.)", "text": "Gradually get louder." },
+    { "match": ["dim", "diminuendo"], "title": "diminuendo (dim.)", "text": "Gradually get softer." },
+    { "match": ["decresc", "decrescendo"], "title": "decrescendo (decresc.)", "text": "Gradually get softer." },
+    { "match": ["morendo", "smorzando"], "title": "morendo", "text": "Dying away: fade the sound and tempo until it disappears." },
+    { "match": ["subito", "sub"], "title": "subito", "text": "Suddenly (for example, \"p subito\": suddenly soft)." },
+    { "match": ["poco a poco"], "title": "poco a poco", "text": "Little by little, gradually." },
+    { "match": ["poco"], "title": "poco", "text": "A little." },
+    { "match": ["molto"], "title": "molto", "text": "Very." },
+    { "match": ["piu"], "title": "più", "text": "More." },
+    { "match": ["meno"], "title": "meno", "text": "Less." },
+    { "match": ["sempre"], "title": "sempre", "text": "Always, throughout." },
+    { "match": ["dolce"], "title": "dolce", "text": "Sweet, soft." },
+    { "match": ["cantabile"], "title": "cantabile", "text": "Singing: a long, connected phrase, like a voice." },
+    { "match": ["espressivo", "espr"], "title": "espressivo", "text": "With expression." },
+    { "match": ["legato"], "title": "legato", "text": "Smooth, without separating the notes." },
+    { "match": ["leggiero", "leggero"], "title": "leggiero", "text": "Light." },
+    { "match": ["maestoso"], "title": "maestoso", "text": "Majestic." },
+    { "match": ["grazioso"], "title": "grazioso", "text": "Graceful." },
+    { "match": ["tranquillo"], "title": "tranquillo", "text": "Tranquil." },
+    { "match": ["animato"], "title": "animato", "text": "Animated." },
+    { "match": ["con moto"], "title": "con moto", "text": "With motion, a little more flowing." },
+    { "match": ["simile", "sim"], "title": "simile", "text": "Continue the same way (same articulation or dynamic)." },
+    { "match": ["fine"], "title": "Fine", "text": "The end: after a D.C. or D.S. al Fine, the piece ends here." },
+    { "match": ["d c", "da capo"], "title": "D.C. (da capo)", "text": "Go back to the beginning of the piece." },
+    { "match": ["d s", "dal segno"], "title": "D.S. (dal segno)", "text": "Go back to the sign 𝄋 (segno)." },
+    { "match": ["al fine"], "title": "al Fine", "text": "…and play until the word Fine." },
+    { "match": ["al coda"], "title": "al Coda", "text": "…and play until the coda sign (or \"To Coda\"), then jump to the Coda." },
+    { "match": ["to coda"], "title": "To Coda", "text": "On the way back (after the D.C. or D.S.), jump from here to the Coda." },
+    { "match": ["coda"], "title": "Coda", "text": "The closing section of the piece, where you jump to from the coda sign." },
+    { "match": ["segno"], "title": "Segno", "text": "The sign 𝄋: the place you go back to at the D.S." },
+    { "match": ["8va", "8va alta", "ottava"], "title": "8va", "text": "Play an octave higher than written until the end of the dashed line." },
+    { "match": ["8vb", "8va bassa"], "title": "8vb", "text": "Play an octave lower than written until the end of the dashed line." },
+    { "match": ["loco"], "title": "loco", "text": "Go back to playing at written pitch (cancels the 8va)." },
+    { "match": ["solo"], "title": "Solo", "text": "A featured passage: play with more presence." },
+    { "match": ["tutti"], "title": "Tutti", "text": "Everyone plays." },
+    { "match": ["swing"], "title": "Swing", "text": "Uneven eighth notes: the first of each pair longer than the second, like a triplet." },
+    { "match": ["frullato", "flz", "flatterzunge"], "title": "frullato", "text": "A flute technique: roll your tongue (or throat) like an \"r\" while blowing." }
+  ],
+
+  "chord": {
+    "title": "Chord symbol",
+    "text": "A chord for the accompaniment (guitar, piano). On the flute you play the melody; the chord symbol helps you understand the harmony underneath.",
+    "more": "A capital letter = the root note (C, D, E, F, G, A, B). \"m\" = minor, \"7\" = seventh, \"maj7\" or \"7M\" = major seventh, \"°\" or \"dim\" = diminished, \"/\" = a different bass note (C/E: C with E in the bass)."
+  },
+
+  "unknownText": {
+    "title": "Written instruction",
+    "text": "Text from the composer or editor about how to play this passage."
+  }
+}

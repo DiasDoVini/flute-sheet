@@ -51,5 +51,5 @@ export default defineConfig(({ mode }) => ({
   base: './',
   plugins: [...(mode === 'single' || process.env.SINGLEFILE ? [viteSingleFile()] : []), serviceWorker()],
   build: { chunkSizeWarningLimit: 4000 },
-  test: { environment: 'node' },
+  test: { environment: 'node', setupFiles: ['tests/setup.ts'] },
 }));

@@ -1,14 +1,20 @@
 /**
  * Guia dos registros da flauta: como fazer cada um, erros comuns e sons de
- * referência (textos em registers.json) e as ilustrações em SVG.
+ * referência (textos em registers.en.json e registers.pt-BR.json) e as ilustrações em SVG.
  *
  * As ilustrações são esquemas: lábios e bocal vistos de lado, com o jato de
  * ar indo até a aresta do orifício, e a abertura dos lábios vista de frente.
  * O que muda entre os registros (abertura, velocidade, direção, cobertura)
  * vem de LEVELS, para os desenhos e os medidores dizerem a mesma coisa.
  */
-import data from './registers.json';
+import dataEn from './registers.en.json';
+import dataPt from './registers.pt-BR.json';
+import { pick, t } from './i18n';
 import type { Register } from './notes';
+
+type RegistersData = typeof dataPt;
+const dataByLang: Record<'en' | 'pt-BR', RegistersData> = { en: dataEn as unknown as RegistersData, 'pt-BR': dataPt };
+const data = (): RegistersData => pick(dataByLang);
 
 export type RegisterId = Register['id'];
 export const REGISTER_IDS: RegisterId[] = ['grave', 'medio', 'agudo'];
@@ -31,13 +37,13 @@ export interface RegisterGuide {
 }
 
 export function registerGuide(id: RegisterId): RegisterGuide {
-  return { id, ...data.registers[id] };
+  return { id, ...data().registers[id] };
 }
 
-export const registersIntro = data.intro;
-export const registersDisclaimer = data.disclaimer;
-export const registerLevers: { title: string; text: string }[] = data.levers;
-export const harmonics: { title: string; text: string; notes: number[] } = data.harmonics;
+export const registersIntro = (): string => data().intro;
+export const registersDisclaimer = (): string => data().disclaimer;
+export const registerLevers = (): { title: string; text: string }[] => data().levers;
+export const harmonics = (): { title: string; text: string; notes: number[] } => data().harmonics;
 
 /** Nível de 1 a 3 de cada "alavanca" do sopro, por registro. */
 interface Levels {
@@ -54,6 +60,8 @@ const LEVELS: Record<RegisterId, Levels> = {
 };
 
 export interface Meter {
+  /** Qual alavanca: aperture, speed, direction ou coverage */
+  id: 'aperture' | 'speed' | 'direction' | 'coverage';
   label: string;
   value: string;
   /** 1 a 3: quantos pontos acesos no medidor */
@@ -63,13 +71,13 @@ export interface Meter {
 /** Medidores do sopro, com o mesmo vocabulário das ilustrações. */
 export function registerMeters(id: RegisterId): Meter[] {
   const l = LEVELS[id];
-  const words = (n: number, w: [string, string, string]) => w[n - 1];
-  return [
-    { label: 'Abertura dos lábios', value: words(l.aperture, ['pequena', 'média', 'maior']), level: l.aperture },
-    { label: 'Velocidade do ar', value: words(l.speed, ['lenta', 'média', 'rápida']), level: l.speed },
-    { label: 'Direção do ar', value: words(l.direction, ['mais para dentro', 'no meio', 'mais para frente']), level: l.direction },
-    { label: 'Lábio cobrindo o bocal', value: words(l.coverage, ['menos', 'médio', 'mais']), level: l.coverage },
-  ];
+  const meter = (key: Meter['id']): Meter => ({
+    id: key,
+    label: t(`meter.${key}`),
+    value: t(`meter.${key}.${l[key]}` as 'meter.aperture.1'),
+    level: l[key],
+  });
+  return [meter('aperture'), meter('speed'), meter('direction'), meter('coverage')];
 }
 
 // ---------------------------------------------------------------------------
@@ -132,12 +140,12 @@ export function registerIllustrationSVG(id: RegisterId, title = ''): string {
     `<ellipse class="lip" cx="${fx}" cy="${fy}" rx="26" ry="11"/>` +
     `<ellipse class="mouth" cx="${fx}" cy="${fy}" rx="${orx}" ry="${ory}"/>` +
     // legendas
-    `<text class="cap" x="${fx}" y="${fy + 24}" text-anchor="middle">abertura (de frente)</text>` +
-    `<text class="cap" x="${upFront + 6}" y="${MOUTH_Y - 12}">lábios</text>` +
-    `<text class="cap" x="${(start.x + target.x) / 2 + 2}" y="${(start.y + target.y) / 2 - 6}">ar</text>` +
-    `<text class="cap" x="${HOLE_R + 18}" y="${PLATE_Y - 6}">aresta</text>` +
-    `<text class="cap" x="${HOLE_R + 8}" y="${PLATE_Y + 15}">placa do bocal</text>` +
-    `<text class="cap" x="${(HOLE_L + HOLE_R) / 2}" y="${PLATE_Y + 42}" text-anchor="middle">tubo (corte)</text>` +
+    `<text class="cap" x="${fx}" y="${fy + 24}" text-anchor="middle">${t('illus.mouth')}</text>` +
+    `<text class="cap" x="${upFront + 6}" y="${MOUTH_Y - 12}">${t('illus.lips')}</text>` +
+    `<text class="cap" x="${(start.x + target.x) / 2 + 2}" y="${(start.y + target.y) / 2 - 6}">${t('illus.air')}</text>` +
+    `<text class="cap" x="${HOLE_R + 18}" y="${PLATE_Y - 6}">${t('illus.edge')}</text>` +
+    `<text class="cap" x="${HOLE_R + 8}" y="${PLATE_Y + 15}">${t('illus.plate')}</text>` +
+    `<text class="cap" x="${(HOLE_L + HOLE_R) / 2}" y="${PLATE_Y + 42}" text-anchor="middle">${t('illus.tube')}</text>` +
     `</svg>`
   );
 }

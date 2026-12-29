@@ -3,7 +3,7 @@
   "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "Leitor de partituras MusicXML com dedilhados de flauta transversal",
+  "description": "MusicXML score reader with concert flute fingerings (English by default, Portuguese optional)",
   "scripts": {
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
